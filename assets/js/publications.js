@@ -201,8 +201,13 @@
     return node;
   }
 
-  function link(href, label) {
-    return el('a', { href: href, target: '_blank', rel: 'noopener' }, [label]);
+  /* `about` (the paper title) is read to screen readers only, so a list of
+     links doesn't announce dozens of identical "Paper"s and "Code"s. */
+  function link(href, label, about) {
+    return el('a', { href: href, target: '_blank', rel: 'noopener' }, [
+      label,
+      el('span', { 'class': 'visually-hidden' }, [': ' + about])
+    ]);
   }
 
   function venueText(e) {
@@ -289,10 +294,7 @@
   }
 
   function fill(node, kids) {
-    node.textContent = '';
-    kids.forEach(function (c) {
-      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
-    });
+    node.replaceChildren.apply(node, kids);
   }
 
   function placeholder(box, e) {
@@ -323,12 +325,13 @@
      and active tag on every filter change. */
   function buildEntry(e) {
     var f = e.fields;
+    var title = clean(f.title);
     var links = [];
-    if (f.url) links.push(link(f.url.trim(), 'Paper'));
-    else if (f.pdf) links.push(link(f.pdf.trim(), 'Paper'));
-    if (f.code) links.push(link(f.code.trim(), 'Code'));
-    if (f.slides) links.push(link(f.slides.trim(), 'Slides'));
-    if (f.blog) links.push(link(f.blog.trim(), 'Blog'));
+    if (f.url) links.push(link(f.url.trim(), 'Paper', title));
+    else if (f.pdf) links.push(link(f.pdf.trim(), 'Paper', title));
+    if (f.code) links.push(link(f.code.trim(), 'Code', title));
+    if (f.slides) links.push(link(f.slides.trim(), 'Slides', title));
+    if (f.blog) links.push(link(f.blog.trim(), 'Blog', title));
 
     var linksNode = null;
     if (links.length) {
@@ -368,7 +371,7 @@
       thumb(e),
       el('div', { 'class': 'pub-body' }, [
         el('div', { 'class': 'pub-head' }, [
-          hl('div', { 'class': 'pub-title' }, clean(f.title)),
+          hl('h3', { 'class': 'pub-title' }, title),
           linksNode
         ]),
         hl('p', { 'class': 'pub-authors' }, splitAuthors(f.author).join(', ')),
@@ -522,7 +525,7 @@
     });
     sortYears(years.order);
     /* Most-used categories first. */
-    var catOrder = cats.order.slice().sort(function (a, b) {
+    var catOrder = cats.order.toSorted(function (a, b) {
       return cats.counts[b] - cats.counts[a] || catLabel[a].localeCompare(catLabel[b]);
     });
 
@@ -530,7 +533,7 @@
 
     var search = el('input', {
       id: 'pub-q', 'class': 'pub-search', type: 'search',
-      placeholder: 'Title, author, venue, or topic', autocomplete: 'off'
+      placeholder: 'Title, author, venue, or topic'
     });
     search.value = state.q;
 
@@ -559,7 +562,8 @@
     typeSelect = typeSelect.querySelector('select');
     yearSelect = yearSelect.querySelector('select');
 
-    var form = el('form', { 'class': 'pub-toolbar', role: 'search', 'aria-label': 'Filter publications' }, fields);
+    var form = el('form', { 'class': 'pub-toolbar' }, fields);
+    var searchRegion = el('search', { 'aria-label': 'Filter publications' }, [form]);
     var count = el('p', { 'class': 'pub-count', role: 'status' });
     var reset = el('button', { type: 'button', 'class': 'pub-reset' }, ['Clear filters']);
     var summary = el('div', { 'class': 'pub-summary' }, [count, reset]);
@@ -612,11 +616,18 @@
 
     form.addEventListener('submit', function (ev) { ev.preventDefault(); });
     /* Search boxes and selects both fire 'input'; no 'change' listener, or
-       every select change would render twice. */
-    form.addEventListener('input', update);
+       every select change would render twice. The search box re-renders once
+       typing pauses rather than on every keystroke (which would also
+       re-announce the count each time); the menus apply at once. */
+    var typing;
+    form.addEventListener('input', function (ev) {
+      clearTimeout(typing);
+      if (ev.target === search) typing = setTimeout(update, 150);
+      else update();
+    });
 
     /* Scroll the toolbar into view if it is above or under the sticky
-       header (its scroll-margin-top clears the header). */
+       header (the page's scroll-padding-top clears the header). */
     function reveal() {
       var header = document.querySelector('.site-header');
       var top = header && getComputedStyle(header).position === 'sticky'
@@ -643,11 +654,8 @@
       reveal();
     });
 
-    root.innerHTML = '';
     root.removeAttribute('aria-live');
-    root.appendChild(form);
-    root.appendChild(summary);
-    root.appendChild(results);
+    root.replaceChildren(searchRegion, summary, results);
     update();
 
     /* Honor a #key link that arrived before the list existed. */
@@ -670,15 +678,13 @@
     var frag = document.createDocumentFragment();
     years.forEach(function (y) {
       frag.appendChild(el('h2', { id: 'y' + y }, [y]));
-      frag.appendChild(el('ul', { 'class': 'pub-list' }, byYear[y]));
+      frag.appendChild(el('ul', { 'class': 'pub-list', role: 'list' }, byYear[y]));
     });
-    container.textContent = '';
-    container.appendChild(frag);
+    container.replaceChildren(frag);
   }
 
   function fail(msg) {
-    root.innerHTML = '';
-    root.appendChild(el('p', { 'class': 'pub-error' }, [msg]));
+    root.replaceChildren(el('p', { 'class': 'pub-error' }, [msg]));
   }
 
   fetch(BIB_URL, { cache: 'no-cache' })

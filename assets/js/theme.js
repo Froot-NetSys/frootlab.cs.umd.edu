@@ -10,55 +10,58 @@
   }
 })();
 
+/*
+  Dark mode toggle. The page follows the OS colour scheme unless the user
+  pins the other one: the pin is stored in localStorage and applied by setting
+  <meta name="color-scheme"> ("light dark" = follow the OS), which the CSS maps
+  onto color-scheme. The inline script in each page's <head> applies a stored
+  pin before first paint. CSS also picks which icon and label the button shows,
+  so nothing here needs to react to OS changes.
+*/
 (function () {
   var STORAGE_KEY = 'froot-theme';
-  var root = document.documentElement;
+  var FOLLOW_OS = 'light dark';
+  var meta = document.querySelector('meta[name="color-scheme"]');
   var toggles = document.querySelectorAll('.theme-toggle');
 
-  if (!toggles.length) {
+  if (!meta || !toggles.length) {
     return;
   }
 
-  var stored = null;
-  try {
-    stored = localStorage.getItem(STORAGE_KEY);
-  } catch (e) {
-    stored = null;
+  var osDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function osScheme() {
+    return osDark.matches ? 'dark' : 'light';
   }
 
-  if (stored === 'light' || stored === 'dark') {
-    root.setAttribute('data-theme', stored);
+  function shownScheme() {
+    return meta.content === 'light' || meta.content === 'dark' ? meta.content : osScheme();
   }
 
-  function currentTheme() {
-    var explicit = root.getAttribute('data-theme');
-    if (explicit === 'light' || explicit === 'dark') {
-      return explicit;
-    }
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-  }
-
-  function updateToggles() {
-    var isDark = currentTheme() === 'dark';
-    toggles.forEach(function (btn) {
-      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    });
-  }
-
-  updateToggles();
-
+  /* Switching to the OS scheme undoes the pin instead of storing it, so the
+     page goes back to following the OS. A pin that the OS later comes to
+     match is kept: plenty of systems switch scheme by time of day. */
   toggles.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
+      var next = shownScheme() === 'dark' ? 'light' : 'dark';
+      var pin = next === osScheme() ? null : next;
+      meta.content = pin || FOLLOW_OS;
       try {
-        localStorage.setItem(STORAGE_KEY, next);
+        if (pin) {
+          localStorage.setItem(STORAGE_KEY, pin);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
       } catch (e) {
-        /* ignore */
+        /* Storage blocked: the change still applies to this page. */
       }
-      updateToggles();
     });
+  });
+
+  /* Keep other open tabs in step. */
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY || e.key === null) {
+      meta.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : FOLLOW_OS;
+    }
   });
 })();
