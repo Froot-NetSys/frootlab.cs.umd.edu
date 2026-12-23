@@ -2,13 +2,13 @@
 
 # FROOT Lab · Design B · Network
 
-**[Open the live branch preview](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/index.html)** · [News](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/news.html) · [Projects](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/projects.html) · [Publications](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/publications.html) · [People](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/team.html)
+**[Open the live branch preview](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-b/index.html)** · [News](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-b/news.html) · [Projects](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-b/projects.html) · [Publications](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-b/publications.html) · [People](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-b/team.html)
 
-[![FROOT Lab homepage](.github/readme/home.webp)](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/index.html)
+[![FROOT Lab homepage](.github/readme/home.webp)](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-b/index.html)
 
 [Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [Projects screenshot](.github/readme/projects.webp)
 
-This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. The preview uses raw.githack.com to serve this public branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
+This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. [Compare both proposals](https://samfisheryu.github.io/frootlab.cs.umd.edu/). GitHub Pages serves a review snapshot of this branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
 
 ## Contents
 
@@ -29,7 +29,7 @@ This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the Unive
 
 ## About
 
-This static site replaces the lab's previous WordPress install. There is no build step and no server-side code, just plain HTML, CSS and JavaScript, so anyone can edit a page and open a pull request.
+This static site replaces the lab's previous WordPress install. The site serves plain HTML, CSS and JavaScript with no build step.
 
 - **Publications from one BibTeX file.** The Publications page renders `publications.bib` with search, category, type and year filters, clickable topic tags, thumbnails and shareable filtered URLs.
 - **Network index.** Focus a topic or hover over a path to trace it. Select a path or label to open the filtered archive. The lines represent topics, with no quantitative meaning. The site uses a navy palette throughout.
