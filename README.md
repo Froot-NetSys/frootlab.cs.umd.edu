@@ -1,26 +1,14 @@
 <a id="readme-top"></a>
 
-<div align="center">
+# FROOT Lab · Design B · Network
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/img/logo/frootlab-reversed.svg">
-  <img src="assets/img/logo/frootlab-primary.svg" alt="FROOT Lab" width="300">
-</picture>
+**[Open the live branch preview](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/index.html)** · [News](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/news.html) · [Projects](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/projects.html) · [Publications](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/publications.html) · [People](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/team.html)
 
-**Website of the FROOT Lab: Prof. Alan Zaoxing Liu's research group in the Department of Computer Science, University of Maryland.**
+[![FROOT Lab homepage](.github/readme/home.webp)](https://raw.githack.com/Samfisheryu/frootlab.cs.umd.edu/design-b/index.html)
 
-[Website](https://frootlab.cs.umd.edu/) · [Publications](https://frootlab.cs.umd.edu/publications.html) · [Projects](https://frootlab.cs.umd.edu/projects.html) · [Team](https://frootlab.cs.umd.edu/team.html) · [News](https://frootlab.cs.umd.edu/news.html) · [Join the Lab](https://frootlab.cs.umd.edu/#join)
+[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [Projects screenshot](.github/readme/projects.webp)
 
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) ![Build step: none](https://img.shields.io/badge/build%20step-none-brightgreen.svg) [![Baseline: Widely available](https://img.shields.io/badge/Baseline-widely%20available-1a73e8.svg)](#browser-support)
-
-</div>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.webp">
-  <img src=".github/readme/home-light.webp" alt="The FROOT Lab home page: the headline &quot;Scalable Systems, Verifiable Intelligence&quot; beside the Lab Highlights panel." width="100%">
-</picture>
-
-<p align="center"><sub>The home page follows the reader's light or dark setting, and so does this screenshot.</sub></p>
+This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. The preview uses raw.githack.com to serve this public branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
 
 ## Contents
 
@@ -44,14 +32,13 @@
 This static site replaces the lab's previous WordPress install. There is no build step and no server-side code, just plain HTML, CSS and JavaScript, so anyone can edit a page and open a pull request.
 
 - **Publications from one BibTeX file.** The Publications page renders `publications.bib` with search, category, type and year filters, clickable topic tags, thumbnails and shareable filtered URLs.
-- **Light and dark themes.** The site follows the operating system's setting. A header toggle overrides it, and switching back to the system's scheme returns to following the OS.
-- **Fast page changes.** Chromium browsers prefetch a page while you hover its link. Where cross-document view transitions are supported, the content cross-fades and the header stays in place.
+- **Network index.** Focus a topic or hover over a path to trace it. Select a path or label to open the filtered archive. The lines represent topics, with no quantitative meaning. The site uses a navy palette throughout.
 - **Accessible by default.** The site has a skip link, an ordered heading outline and visible keyboard focus, and it turns off hover motion for people who prefer reduced motion.
 
 ## Quick start
 
 ```sh
-git clone https://github.com/Froot-NetSys/frootlab.cs.umd.edu.git
+git clone --branch design-b https://github.com/Samfisheryu/frootlab.cs.umd.edu.git
 cd frootlab.cs.umd.edu
 python3 -m http.server 8000
 ```
@@ -62,15 +49,17 @@ Then open <http://localhost:8000>. The Publications page fetches its `.bib` file
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page: hero, about, news, projects, publications, join and sponsors |
+| `index.html` | Home page with news, research and recruiting |
 | `news.html` | Full news history, plus pinned LinkedIn posts |
 | `projects.html` | Open-source projects and research thrusts |
 | `publications.html` | Publications page shell; the list itself is rendered from the `.bib` file |
 | `team.html` | Team roster, alumni and collaborators |
-| `assets/css/style.css` | All site styles, including the light/dark theme tokens |
-| `assets/js/theme.js` | Mobile menu toggle and the dark mode toggle |
+| `assets/css/style.css` | Interior pages and responsive navigation |
+| `assets/css/home.css` | Homepage layout and responsive navigation |
 | `assets/js/publications.js` | BibTeX reader and renderer for `publications.html`, with search and filters |
 | `assets/data/publications.bib` | Every publication, one BibTeX entry each. Edit this file, not the HTML |
+| `assets/fonts/` | DM Sans variable font and its SIL Open Font License |
+| `assets/js/network.js` | Interactive SVG topic index |
 | `assets/img/logo/` | Logo system; [its README](assets/img/logo/README.md) covers variants and usage |
 | `assets/img/publications/` | Publication thumbnails; see [its README](assets/img/publications/README.md) |
 | `assets/img/team/`, `assets/img/sponsors/` | Team photos and sponsor logos |
@@ -81,17 +70,7 @@ Then open <http://localhost:8000>. The Publications page fetches its `.bib` file
 
 ## How it works
 
-```mermaid
-flowchart LR
-  bib["assets/data/publications.bib"] -- fetched by --> pubjs["assets/js/publications.js"]
-  pubjs -- renders list, search and filters --> pubs["publications.html"]
-  theme["assets/js/theme.js"] -- menu and theme toggle --> pages["All five pages"]
-  css["assets/css/style.css"] -- styles and light/dark tokens --> pages
-```
-
-- **Pages.** Each page is standalone HTML that shares the header, footer, stylesheet and `theme.js`. A change to the header or footer has to be repeated in all five files.
-- **Theme.** Colours are `light-dark()` tokens at the top of `style.css`, so they follow the CSS `color-scheme`. The toggle pins a scheme by setting `<meta name="color-scheme">` to `light` or `dark`, and stores that choice in `localStorage` under `froot-theme`. A small inline script in each page's `<head>` applies the stored choice before first paint. Without JavaScript, the site simply follows the OS.
-- **Publications.** `publications.js` parses the `.bib` file in the browser. It groups entries by year (newest first, file order within a year) and mirrors the filters in the query string (`?q=&cat=&type=&year=`).
+All five pages are static HTML. Keep navigation in sync across them. Use the shared publications file to update papers and their category tags. The archive supports shareable filters such as `publications.html?cat=network-telemetry`.
 
 ## Common tasks
 
@@ -140,20 +119,10 @@ The citation key becomes the entry's anchor, e.g. `publications.html#r2cc`. A fi
 In `news.html`, add a line at the top of the current year's list (newest first):
 
 ```html
-<li><span class="news-date">July 2026</span> <span class="news-text">&mdash; <a href="publications.html#r2cc">R2CC</a> to appear in NSDI '27. Congrats to the team!</span></li>
+<li><span class="news-date">July 2026</span> <span class="news-text"><a href="publications.html#r2cc">R2CC</a> to appear in NSDI '27. Congrats to the team!</span></li>
 ```
 
-The home page's **Lab News** section keeps only the three most recent items. To add one there, replace the oldest card in `index.html`:
-
-```html
-<article class="card">
-  <span class="news-date">July 2026</span>
-  <h3><a class="card-link" href="news.html">R2CC accepted to NSDI '27</a></h3>
-  <p>Congrats to Wei, Nengneng, Sixian, and the team!</p>
-</article>
-```
-
-The `card-link` class makes the whole card clickable through its heading link. Use it on exactly one link per card.
+Keep the three most recent entries in the `#updates` section of `index.html` in sync with the archive. Link each entry to its paper or an anchor in the news archive.
 
 ### Add a team member
 
@@ -178,33 +147,15 @@ Use a square photo of about 400×400. Until a photo exists, replace the `<img>` 
 
 ### Pin a LinkedIn post
 
-On LinkedIn, open the post's **…** menu, choose **Embed this post** and copy the `<iframe>`. Add it to `news.html` as a new `.linkedin-slot`. Set the iframe's `title` to the post's topic, e.g. `title="LinkedIn post: introducing DMI, Deep Model Inspection"`, so screen-reader users can tell the embeds apart. Pinned posts don't update on their own; add new ones by hand.
+Use LinkedIn’s **Embed this post** command for a public post. Copy the official iframe into a `.linkedin-slot` in `news.html` with a descriptive title.
 
 ### After changing CSS or JavaScript
 
-Every page loads the shared files with a version query, e.g. `style.css?v=20261120`. When you change `style.css`, `theme.js` or `publications.js`, update that query to the current date in all five pages. Otherwise returning visitors keep the cached old file.
-
-<p align="right"><a href="#readme-top">Back to top</a></p>
+Bump the version query on changed assets and their references to prevent stale cached files.
 
 ## Browser support
 
-The site targets **[Baseline](https://web.dev/baseline) Widely available**: features that have worked in all major browsers for at least 30 months. Newer features are only used as progressive enhancements, so browsers without them still get a working page.
-
-| Feature | Used for | Without support |
-|---|---|---|
-| `light-dark()`, `color-scheme`, `:has()` | Theme colours and the theme toggle | Widely available |
-| `<search>`, `replaceChildren()`, `toSorted()` | Publications page | Widely available |
-| `text-wrap: balance` / `pretty` | Even headings, no one-word last lines | Normal line wrapping |
-| [Speculation rules](https://developer.chrome.com/docs/web-platform/prerender-pages) | Prefetching a page while its link is hovered | Normal navigation |
-| [Cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) | Cross-fade between pages (skipped with reduced motion) | Instant navigation |
-
-The code follows Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance). To check for legacy patterns before opening a pull request, run:
-
-```sh
-npx modern-web-guidance@latest legacy-scan . --json
-```
-
-<p align="right"><a href="#readme-top">Back to top</a></p>
+Test wide and narrow screens, keyboard focus and reduced motion. The archive uses modern browser features including `replaceChildren()` and `toSorted()`.
 
 ## Contributing
 
@@ -212,7 +163,7 @@ Corrections, new papers and new faces are all welcome. You don't need any toolin
 
 1. Create a branch, or fork the repo if you aren't a member of [Froot-NetSys](https://github.com/Froot-NetSys).
 2. Make your change by following the patterns in [Common tasks](#common-tasks).
-3. Preview it locally ([Quick start](#quick-start)) in both light and dark mode, and at a narrow window width.
+3. Preview it locally ([Quick start](#quick-start)) at desktop and mobile widths.
 4. If you changed CSS or JavaScript, [bump the version query](#after-changing-css-or-javascript).
 5. Open a pull request with a short description and, for visual changes, a screenshot.
 
@@ -222,6 +173,8 @@ Upload the contents of this directory to the web root (`public_html`) of the hos
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE).
+Site code is licensed under the [Apache License 2.0](LICENSE). New portraits come from the personal websites of [Wei Wang](https://wweione.github.io/) and [Yibo Zhao](https://zhaoyboo.github.io/).
+
+DM Sans is distributed under the [SIL Open Font License](assets/fonts/OFL.txt).
 
 <p align="right"><a href="#readme-top">Back to top</a></p>

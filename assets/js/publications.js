@@ -659,10 +659,22 @@
     update();
 
     /* Honor a #key link that arrived before the list existed. */
-    if (location.hash) {
+    function markPaper() {
+      var previous = results.querySelector('li[aria-current="location"]');
+      if (previous) previous.removeAttribute('aria-current');
       var target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
+      if (target && results.contains(target)) {
+        // Async rendering can leave :target unset even after scrolling.
+        if (target.matches('li')) target.setAttribute('aria-current', 'location');
+        target.scrollIntoView();
+      }
     }
+    if (location.hash) {
+      // Wait for the selected study's layout before measuring a deep link.
+      if (document.readyState === 'complete') markPaper();
+      else window.addEventListener('load', markPaper, { once: true });
+    }
+    window.addEventListener('hashchange', markPaper);
   }
 
   function render(entries, container) {
