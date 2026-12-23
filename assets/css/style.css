@@ -1,47 +1,33 @@
-/*
-  FROOT Lab site styles.
-  Ported from the WordPress "Systems Lab" theme (systems-lab-theme) so the
-  look stays the same after moving to a static site.
-*/
+/* FROOT Lab */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
+:root { --page-width: min(84%, 1340px); }
+@media(min-width:741px) {
+  :root { font-size: 94%; }
+}
+@media(max-width:1050px) {
+  :root { --page-width: 89%; }
+}
+@media(max-width:740px) {
+  :root { --page-width: 91%; }
+}
 :root {
-  /* Modern slate + indigo palette: cool neutrals, an electric indigo
-     primary, a cyan accent, and deep indigo gradients for dark panels.
-     Each colour is light-dark(light, dark), so it follows color-scheme:
-     the OS setting, unless the theme toggle pins one (rules below). */
-  --sl-bg: light-dark(#f8fafc, #0b1120);
-  --sl-surface: light-dark(#ffffff, #111827);
-  --sl-text: light-dark(#0f172a, #e2e8f0);
-  --sl-text-muted: light-dark(#64748b, #94a3b8);
-  --sl-primary: light-dark(#6366f1, #818cf8);
-  --sl-primary-strong: light-dark(#4f46e5, #a5b4fc);
-  --sl-accent: #a5b4fc;
-  --sl-highlight: #475569;
-  --sl-ink: light-dark(#0f172a, #1e293b);
-  --sl-border: light-dark(#e2e8f0, #1e293b);
-  --sl-header-bg: light-dark(rgba(248, 250, 252, 0.82), rgba(11, 17, 32, 0.85));
-  --sl-glow: light-dark(#eef2ff, #1e1b4b);
-  --sl-radius-lg: 20px;
-  --sl-radius-md: 14px;
-  --sl-shadow: 0 18px 42px light-dark(rgba(15, 23, 42, 0.1), rgba(0, 0, 0, 0.55));
-  --sl-max-width: 1120px;
-  color-scheme: light dark;
-}
-
-/*
-  The theme toggle (assets/js/theme.js) pins a scheme by setting
-  <meta name="color-scheme"> to "light" or "dark"; the default, "light dark",
-  follows the OS. Without JavaScript the meta never changes, so the page
-  simply follows the OS.
-*/
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
-  color-scheme: light;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
+  --sl-radius-md: 0;
+  --sl-bg: #091628;
+  --sl-surface: #142641;
+  --sl-text: #f2f7ff;
+  --sl-primary: #aacbf8;
+  --sl-primary-strong: #ffb18b;
+  --sl-accent: #79cffa;
+  --sl-text-muted: #b7c6dc;
+  --sl-border: #344662;
 }
-
 * {
   box-sizing: border-box;
 }
@@ -52,14 +38,14 @@ body {
   padding: 0;
 }
 
-/* Keeps anchor targets and focused elements clear of the sticky header. */
 html {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 2rem;
 }
 
 body {
-  font-family: "IBM Plex Sans", -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
-  background: radial-gradient(circle at 10% 0%, var(--sl-glow) 0%, var(--sl-bg) 45%), var(--sl-bg);
+  font-optical-sizing: none;
+  font-family: "DM Sans", -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  background: var(--sl-bg);
   color: var(--sl-text);
   line-height: 1.6;
 }
@@ -110,7 +96,7 @@ li {
   background: var(--sl-surface);
   color: var(--sl-primary-strong);
   font-weight: 600;
-  box-shadow: var(--sl-shadow);
+  box-shadow: 0 14px 36px #10144421;
 }
 
 .skip-link:not(:focus) {
@@ -123,583 +109,36 @@ li {
 }
 
 .wrap {
-  width: min(100% - 2.5rem, var(--sl-max-width));
+  width: var(--page-width);
   margin: 0 auto;
 }
 
-.section {
-  padding: 4rem 0;
-}
+:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 4px; }
+:target:is(li, article, h3) { background: var(--sl-surface); box-shadow: 0 0 0 8px var(--sl-surface); }
+h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 680; letter-spacing: -.02em; }
+h1.section-title { font-size: clamp(2.6rem, 5vw, 4rem); letter-spacing: -.037em; }
+h2, .section-title { font-size: clamp(1.9rem, 2.75vw, 2.45rem); letter-spacing: -.032em; }
+h3 { font-size: 1.4rem; }
+p { margin: .6rem 0 0; }
+p a:hover, .news-text a:hover, .pub-links a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.section { padding: clamp(3rem, 5vw, 4.5rem) 0; }
+.section-intro { color: var(--sl-text-muted); font-size: 1.08rem; }
+.section-subtitle, .page-content h2 { margin: 2.8rem 0 .85rem; font-size: 1.85rem; }
+.content-shell { margin-top: 2rem; }
 
-.section-title {
-  margin: 0 0 0.75rem;
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  letter-spacing: -0.02em;
-}
-
-.section-intro {
-  margin: 0;
-  color: var(--sl-text-muted);
-  max-width: 64ch;
-}
-
-/* For a one-sentence intro that should not wrap on desktop. */
-.section-intro--wide {
-  max-width: none;
-}
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
-  background: var(--sl-header-bg);
-  border-bottom: 3px solid var(--sl-ink);
-  /* Stays put while the page content cross-fades on navigation. */
-  view-transition-name: site-header;
-}
-
-.site-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 76px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--sl-text);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-/*
-  The header uses a viewBox cropped to the artwork. The standalone files in
-  assets/img/logo keep their baked-in clear space, which is why their box is
-  larger; the header supplies its own spacing instead.
-*/
-.brand-logo {
-  height: 50px;
-  width: auto;
-  display: block;
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.site-nav ul {
-  display: flex;
-  gap: 1.1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-nav a {
-  color: var(--sl-text);
-  font-weight: 500;
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--sl-primary-strong);
-  box-shadow: inset 0 -2px 0 var(--sl-accent);
-  padding-bottom: 0.15rem;
-}
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.menu-toggle {
-  display: none;
-  border: 1px solid var(--sl-border);
-  border-radius: 10px;
-  background: var(--sl-surface);
-  padding: 0.45rem 0.7rem;
-  font-size: 1rem;
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  border: 1px solid var(--sl-border);
-  background: var(--sl-surface);
-  color: var(--sl-text);
-  cursor: pointer;
-  transition: border-color 0.2s ease, translate 0.2s ease;
-}
-
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  border-color: var(--sl-primary);
-
-  @media (prefers-reduced-motion: no-preference) {
-    translate: 0 -1px;
-  }
-}
-
-.theme-toggle > span {
-  display: flex;
-}
-
-.theme-toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.72rem 1.15rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-weight: 600;
-  transition: translate 0.2s ease, box-shadow 0.2s ease;
-}
-
-.button:hover,
-.button:focus-visible {
-  @media (prefers-reduced-motion: no-preference) {
-    translate: 0 -1px;
-  }
-}
-
-.button.primary {
-  background: var(--sl-primary);
-  color: #fff;
-}
-
-.button.primary:hover,
-.button.primary:focus-visible {
-  background: var(--sl-primary-strong);
-  color: #fff;
-}
-
-.button.secondary {
-  background: var(--sl-surface);
-  border-color: light-dark(var(--sl-ink), var(--sl-text-muted));
-  color: var(--sl-text);
-}
-
-.button.secondary:hover,
-.button.secondary:focus-visible {
-  background: var(--sl-text);
-  color: light-dark(#fff, var(--sl-bg));
-}
-
-.hero {
-  padding-top: 5.3rem;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 2rem;
-  align-items: stretch;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  background: var(--sl-ink);
-  color: #e2e8f0;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-}
-
-.hero h1 {
-  margin: 1rem 0;
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  font-size: clamp(2.15rem, 6vw, 4rem);
-}
-
-.hero p {
-  margin: 0;
-  color: var(--sl-text-muted);
-  max-width: 62ch;
-}
-
-.hero-actions {
-  margin-top: 1.55rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
-.hero-panel {
-  background: linear-gradient(155deg, #e2e8f0, #cbd5e1 60%, #b9c3d1);
-  color: #0f172a;
-  border-radius: var(--sl-radius-lg);
-  padding: 1.4rem;
-  box-shadow: var(--sl-shadow);
-  border-top: 4px solid var(--sl-primary);
-}
-
-.hero-panel h2 {
-  margin: 0;
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--sl-highlight);
-}
-
-.metrics {
-  margin: 1.2rem 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.metrics li {
-  border-top: 1px solid rgba(15, 23, 42, 0.14);
-  padding-top: 0.8rem;
-}
-
-.metric-number {
-  display: block;
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  font-size: 2rem;
-  line-height: 1;
-  font-weight: 700;
-  color: var(--sl-highlight);
-}
-
+.news-date { font-size: .95rem; color: var(--sl-text-muted); }
+h3 a { color: var(--sl-text); }
+h3 a:hover { color: var(--sl-primary); }
 .card-grid {
-  margin-top: 1.6rem;
   display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
-.card {
-  position: relative;
-  background: var(--sl-surface);
-  border: 1px solid var(--sl-border);
-  border-top: 3px solid var(--sl-primary);
-  border-radius: var(--sl-radius-md);
-  padding: 1.3rem 1.3rem 1.45rem;
-  transition: translate 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  box-shadow: var(--sl-shadow);
-
-  @media (prefers-reduced-motion: no-preference) {
-    translate: 0 -3px;
-  }
-}
-
-/*
-  A card with one destination links its heading (<h3><a class="card-link">),
-  and the link's ::after stretches its hit area over the whole card.
-*/
-.card .card-link {
-  color: inherit;
-}
-
-.card .card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.card .card-link:focus-visible {
-  outline: none;
-}
-
-.card:has(.card-link:focus-visible) {
-  outline: 2px solid var(--sl-primary);
-  outline-offset: 2px;
-}
-
-.card h3 {
-  margin: 0 0 0.45rem;
-}
-
-/* The home page's publication cards keep a body-size title. */
-.two-col .card h3 {
-  font-size: 1rem;
-}
-
-.card-grid + .section-intro {
-  margin-top: 1rem;
-}
-
-.card p {
-  margin: 0;
-  color: var(--sl-text-muted);
-}
-
-.card-meta {
-  margin-top: 0.85rem;
-  font-size: 0.9rem;
-  color: var(--sl-text-muted);
-}
-
-.featured-project {
-  margin-top: 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  background: var(--sl-surface);
-  border: 1px solid var(--sl-border);
-  border-left: 6px solid var(--sl-primary);
-  border-radius: var(--sl-radius-md);
-  padding: 1.6rem 1.9rem;
-}
-
-.featured-project + .featured-project {
-  margin-top: 1rem;
-}
-
-.featured-project .featured-body h3 {
-  margin: 0 0 0.5rem;
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  font-size: 1.35rem;
-  letter-spacing: -0.01em;
-}
-
-.featured-project .featured-body p {
-  margin: 0;
-  color: var(--sl-text-muted);
-  max-width: 58ch;
-}
-
-.featured-project .button {
-  flex-shrink: 0;
-}
-
-.sponsor-label {
-  margin: 1.4rem 0 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--sl-text-muted);
-}
-
-.sponsor-label:first-of-type {
-  margin-top: 1.5rem;
-}
-
-.section--sponsors {
-  padding-top: 0;
-}
-
-.section--sponsors .sponsor-list {
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.4rem 2.4rem;
-}
-
-.sponsor-list li {
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-
-.sponsor-list a {
-  display: flex;
-  align-items: center;
-  border-radius: 6px;
-  transition: opacity 0.15s ease, translate 0.15s ease;
-}
-
-.sponsor-list a:hover {
-  @media (prefers-reduced-motion: no-preference) {
-    translate: 0 -2px;
-  }
-}
-
-.sponsor-list a:focus-visible {
-  outline: 2px solid var(--sl-primary);
-  outline-offset: 4px;
-}
-
-/* Previous sponsors are dimmed; show them at full strength on hover/focus. */
-.sponsor-list li.sponsor-muted:hover,
-.sponsor-list li.sponsor-muted:focus-within {
-  opacity: 1;
-}
-
-/*
-  There are no frames here, so nothing but the artwork itself normalises these.
-  Heights are therefore set per logo so each occupies roughly the same visual
-  area: a square mark and a 3:1 wordmark at one shared height are not the same
-  size, because the wordmark spreads its ink across three times the width.
-*/
-.sponsor-list img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-height: 42px;
-  max-width: 100%;
-  object-fit: contain;
-}
-
-/*
-  A circular mark covers only about 79% of its bounding box, so it needs
-  roughly 13% more diameter than a square one to look the same size.
-*/
-.sponsor-list li.sponsor-round img {
-  max-height: 66px;
-}
-
-/* Square marks that fill their box: the Microsoft tiles. */
-.sponsor-list li.sponsor-sq img {
-  max-height: 60px;
-}
-
-/* Between the two: the Red Hat mark. */
-.sponsor-list li.sponsor-tall img {
-  max-height: 54px;
-}
-
-/*
-  Laude's artwork is white on a dark ground and no light version exists, so it
-  keeps a chip of its own rather than floating a dark rectangle on the page.
-*/
-.sponsor-list li.sponsor-dark {
-  padding: 0.35rem 0.6rem;
-  border-radius: 10px;
-  background: #2c040c;
-}
-
-.sponsor-list li.sponsor-dark img {
-  max-height: 46px;
-}
-
-.sponsor-list li.sponsor-muted {
-  opacity: 0.75;
-}
-
-.sponsor-list li.sponsor-tag {
-  margin-left: auto;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--sl-text-muted);
-}
-
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.1rem;
-}
-
-.news-date {
-  color: var(--sl-text-muted);
-  font-size: 0.85rem;
-}
-
-/* News history: date in a column on the left, the item (with its links)
-   on the right. Each item's text is one .news-text so links stay inline. */
-.news-list li {
-  display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  align-items: start;
-  gap: 0 1.1rem;
-}
-
-@media (max-width: 560px) {
-  .news-list li {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: 0 0.85rem;
-  }
-}
-
-.cta-band {
-  background: linear-gradient(125deg, #475569, #64748b 55%, #6366f1);
-  color: #fff;
-  border-radius: var(--sl-radius-lg);
-  padding: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.cta-band h2 {
-  margin: 0;
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-}
-
-.cta-band p {
-  margin: 0.45rem 0 0;
-  opacity: 0.92;
-}
-
-.cta-band .cta-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.1rem;
-  margin-top: 0.7rem;
-  opacity: 1;
-}
-
-.cta-band .cta-links a {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 255, 255, 0.5);
-}
-
-.cta-band .cta-links a:hover,
-.cta-band .cta-links a:focus-visible {
-  color: var(--sl-accent);
-  text-decoration-color: var(--sl-accent);
-}
-
-/* Kept dark-filled in dark mode, like the other secondary buttons. */
-.cta-band .button.secondary {
-  border-color: light-dark(rgba(255, 255, 255, 0.45), var(--sl-text-muted));
-  background: light-dark(transparent, var(--sl-surface));
-  color: light-dark(#fff, var(--sl-text));
-}
-
-.cta-band .button.secondary:hover,
-.cta-band .button.secondary:focus-visible {
-  background: light-dark(transparent, var(--sl-text));
-  color: light-dark(#fff, var(--sl-bg));
-}
-
+.card p { color: var(--sl-text-muted); }
 .site-footer {
   padding: 2rem 0;
   border-top: 1px solid var(--sl-border);
-  margin-top: 2.5rem;
+  margin-top: 0;
 }
 
 .footer-row {
@@ -734,45 +173,36 @@ li {
   text-align: right;
 }
 
-.content-shell {
-  margin-top: 2rem;
-  padding: 1.35rem;
-  border-radius: var(--sl-radius-md);
+/* Project directory and research descriptions */
+.card-grid { margin-top: 1.7rem; gap: 1.25rem; }
+.card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--sl-border);
-  background: var(--sl-surface);
+  border-radius: var(--sl-radius-md);
+  padding: 1.65rem;
 }
+.card p:not(.card-meta) { margin-bottom: 1.2rem; }
+.card-meta { margin-top: auto; font-weight: 600; }
+.research-detail { max-width: 79ch; }
+.research-detail h3 { border-top: 1px solid var(--sl-border); padding-top: 2rem; margin: 2rem 0 1rem; }
+.research-detail .card-meta { margin-top: .75rem; }
 
-.page-content {
-  color: var(--sl-text);
+/* News and publications */
+.news-list li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: .3rem 1.3rem;
 }
-
-.page-content p {
-  margin-top: 0;
+.news-text { max-width: 78ch; }
+.linkedin-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.25rem;
+  align-items: start;
 }
-
-.page-content h2,
-.page-content > h3 {
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  font-size: 1.4rem;
-  margin: 2rem 0 0.75rem;
-}
-
-.page-content h2:first-child,
-.page-content > h3:first-child {
-  margin-top: 0;
-}
-
-.section-subtitle {
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  letter-spacing: -0.02em;
-  font-size: 1.5rem;
-  margin: 2.5rem 0 0.75rem;
-}
-
-.section-subtitle--tight {
-  margin-top: 0;
-}
-
+.linkedin-slot iframe { width: 100%; max-width: 504px; border: none; border-radius: var(--sl-radius-md); }
 .pub-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -796,7 +226,6 @@ li {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--sl-text-muted);
 }
 
@@ -806,7 +235,7 @@ li {
   /* 16px or more, or iOS Safari zooms in when a control is tapped. */
   font-size: 1rem;
   color: var(--sl-text);
-  background: var(--sl-surface);
+  background: var(--sl-bg);
   /* Strong enough to show the field's edge (3:1) in both themes. */
   border: 1px solid color-mix(in srgb, var(--sl-text-muted) 75%, var(--sl-border));
   border-radius: 10px;
@@ -879,7 +308,7 @@ li {
 }
 
 .pub-results mark {
-  background: color-mix(in srgb, var(--sl-accent) 35%, var(--sl-surface));
+  background: color-mix(in srgb, var(--sl-accent) 35%, var(--sl-bg));
   color: var(--sl-text);
   border-radius: 2px;
 }
@@ -904,11 +333,11 @@ li {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.9rem;
+  gap: 1.35rem;
 }
 
 .pub-list li {
-  padding-bottom: 0.9rem;
+  padding-bottom: 1.35rem;
   border-bottom: 1px solid var(--sl-border);
 }
 
@@ -948,8 +377,8 @@ li {
   padding: 0.5rem 0.6rem 0.8rem;
   text-align: center;
   background: linear-gradient(135deg,
-    color-mix(in srgb, var(--sl-primary) 12%, var(--sl-surface)),
-    color-mix(in srgb, var(--sl-accent) 28%, var(--sl-surface)));
+    color-mix(in srgb, var(--sl-primary) 12%, var(--sl-bg)),
+    color-mix(in srgb, var(--sl-accent) 28%, var(--sl-bg)));
 }
 
 .pub-thumb--placeholder::after {
@@ -964,7 +393,6 @@ li {
 }
 
 .pub-thumb-venue {
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.15;
@@ -1015,7 +443,7 @@ li {
 .pub-tag[aria-pressed="true"] {
   background: var(--sl-primary-strong);
   border-color: var(--sl-primary-strong);
-  color: var(--sl-surface);
+  color: var(--sl-bg);
 }
 
 @media (forced-colors: active) {
@@ -1071,7 +499,7 @@ li {
 
 .pub-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.18rem; line-height: 1.35; letter-spacing: -.02em;
   font-weight: 600;
 }
 
@@ -1134,222 +562,109 @@ li {
   color: var(--sl-text-muted);
 }
 
+/* Team */
 .pi-profile {
   display: flex;
-  gap: 1.4rem;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-.pi-profile img {
-  width: 128px;
-  height: 128px;
-  object-fit: cover;
-  border-radius: var(--sl-radius-md);
-  border: 1px solid var(--sl-border);
-}
-
-.pi-profile .pi-links a {
-  margin-right: 0.75rem;
-  font-weight: 600;
-}
-
-.linkedin-grid {
-  margin-top: 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.linkedin-slot {
-  display: flex;
-  justify-content: center;
-}
-
-.linkedin-slot iframe {
-  width: 100%;
-  max-width: 504px;
-  border: none;
-  border-radius: var(--sl-radius-md);
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1.25rem;
-  margin: 1.5rem 0;
-}
-
-.team-card {
+  gap: 2rem;
+  align-items: center;
   background: var(--sl-surface);
-  border: 1px solid var(--sl-border);
+  padding: 2rem;
+  margin-top: 1.7rem;
   border-radius: var(--sl-radius-md);
-  padding: 1.15rem;
-  text-align: center;
 }
-
-/* The card a link like team.html#lesley-zhou points at. */
-.team-card:target {
-  border-color: var(--sl-primary);
-  box-shadow: 0 0 0 2px var(--sl-primary);
-}
-
-.team-card .avatar,
-.team-card .avatar-placeholder {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  margin: 0 auto 0.75rem;
-}
-
-.team-card .avatar {
+.pi-profile img { width: 154px; height: 154px; object-fit: cover; border-radius: 50%; }
+.pi-profile p:first-child { margin: 0; }
+.pi-profile strong { font-size: 1.3rem; letter-spacing: -.02em; }
+.pi-links, .team-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .95rem; font-weight: 600; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(205px,1fr)); gap: 2.3rem 1.4rem; margin-top: 1.7rem; }
+.team-card { text-align: center; border-radius: var(--sl-radius-md); }
+.team-card .avatar, .avatar-placeholder {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
   object-fit: cover;
-  border: 1px solid var(--sl-border);
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: 600;
+  background: var(--sl-surface);
+  color: var(--sl-primary);
+}
+.team-card h3 { font-size: 1.15rem; }
+.team-card .role { color: var(--sl-text-muted); font-size: .91rem; }
+.team-links { justify-content: center; margin-top: .25rem; }
+
+/* Narrow layouts */
+@media (max-width: 1000px) {
+  .footer-row { font-size: .9rem; }
+}
+@media (max-width: 760px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .news-list li { grid-template-columns: 1fr; gap: .27rem; }
+  .pi-profile { flex-direction: column; gap: 1rem; padding: 1.4rem; }
+  .pi-profile img { width: 116px; height: 116px; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem .85rem; }
+  .team-card h3 { font-size: 1.05rem; }
+  .team-card .avatar, .avatar-placeholder { width: 94px; height: 94px; }
+  .footer-row { flex-direction: column; align-items: flex-start; }
+  .footer-university { text-align: left; }
+}
+@media (max-width: 480px) {
+  .pub-results .pub-list li { grid-template-columns: 1fr; gap: .8rem; }
+  .pub-thumb { width: 42%; }
 }
 
-.team-card .avatar-placeholder {
-  background: linear-gradient(135deg, var(--sl-ink), var(--sl-primary));
-  color: #fff;
+/* Layout and navigation */
+h1.section-title { font-size: clamp(2.35rem, 4.35vw, 3.85rem); }
+.masthead { line-height: 1.35; }
+.masthead a { display: block; color: var(--sl-text); }
+.masthead nav { display: flex; gap: clamp(1.8rem, 3.6vw, 4rem); }
+.masthead nav :is(a:hover,[aria-current]) { color: var(--sl-primary); text-decoration: underline; text-underline-offset: .24em; }
+.masthead .wordmark { display: flex; align-items: center; gap: .75rem; font-size: 1.6rem; font-weight: 620; letter-spacing: -.05em; }
+.wordmark svg { color: var(--sl-primary); }
+.masthead {
+  margin: auto;
+  width: var(--page-width);
+  padding: 2rem 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
-  font-weight: 700;
-  font-size: 1.6rem;
+  justify-content: space-between;
 }
-
-.team-card h3 {
-  margin: 0 0 0.2rem;
-  font-size: 1.05rem;
+:is(h1,h2,h3) { font-weight: 470; }
+.page-content h2 { color: var(--sl-primary); }
+input.pub-search, select.pub-select {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--sl-text-muted);
+  padding-inline: 0;
 }
-
-.team-card .role {
-  display: block;
-  color: var(--sl-text-muted);
-  font-size: 0.85rem;
-  margin-bottom: 0.6rem;
+.pub-thumb, .pi-profile img, .team-card :is(.avatar,.avatar-placeholder) { border-radius: 0; }
+.pub-tag, .pub-tag[aria-pressed="true"] {
+  font-size: .86rem;
+  border: 0;
+  border-radius: 0;
+  padding: .2rem 0;
+  background: none;
+  color: var(--sl-primary);
 }
-
-.team-card .bio {
-  font-size: 0.88rem;
-  color: var(--sl-text);
-  margin: 0 0 0.75rem;
-  text-align: left;
+.pub-tag:hover, .pub-tag[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .25rem; }
+.pub-tags { gap: .25rem 1.2rem; }
+.pub-venue > span:first-child { font-size: .97rem; color: var(--sl-text); }
+.card-grid { gap: 2.3rem; }
+.card { background: none; padding: 1.6rem 0 0; border: 0; border-top: 1px solid var(--sl-border); }
+.pi-profile { padding: .65rem 0 2.6rem; border-bottom: 1px solid var(--sl-border); background: none; }
+:target:is(li,article,h3), .pub-list li[aria-current="location"] { background: var(--sl-surface); box-shadow: inset 3px 0 var(--sl-primary); padding-left: .9rem; }
+@media(max-width:1050px) {
+  .pi-profile { align-items: start; }
 }
-
-.team-card .team-links {
-  margin: 0;
+@media(max-width:740px) {
+  .masthead { flex-direction: column; align-items: start; gap: 1.35rem; padding: 1.5rem 0 0; }
+  .masthead nav { width: 100%; justify-content: space-between; gap: .5rem; font-size: .93rem; }
 }
-
-.team-card .team-links a {
-  margin: 0 0.35rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-@media (max-width: 980px) {
-  .hero-grid,
-  .two-col {
-    grid-template-columns: 1fr;
-  }
-
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cta-band {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 760px) {
-  .menu-toggle {
-    display: inline-flex;
-  }
-
-  .site-nav {
-    position: absolute;
-    inset: 76px 1.25rem auto;
-    border: 1px solid var(--sl-border);
-    border-radius: 14px;
-    background: var(--sl-surface);
-    padding: 0.95rem;
-    box-shadow: var(--sl-shadow);
-    display: none;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .site-nav.is-open {
-    display: flex;
-  }
-
-  .site-nav ul {
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .site-nav .button {
-    width: 100%;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section {
-    padding: 3rem 0;
-  }
-}
-
-/*
-  Dark mode.
-  Colours need nothing here: the light-dark() tokens at the top follow
-  color-scheme. The few rules that change more than colour must match both
-  ways a page can be dark (the OS preference while the toggle follows the
-  system, or the toggle pinning "dark") and light, so each is written for
-  both. Container style queries would remove the repetition, but are not
-  Baseline Widely available yet.
-*/
-
-/* .if-light / .if-dark: show an element only in that scheme (the toggle's
-   moon and sun, with their labels). */
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .if-light,
-:root:has(> head > meta[name="color-scheme"][content="light"]) .if-dark {
-  display: none;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .if-dark {
-    display: none;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .if-light {
-    display: none;
-  }
-
-  /* The LinkedIn embeds are always light, so frame them on a dark page. */
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .linkedin-slot {
-    background: var(--sl-surface);
-    border: 1px solid var(--sl-border);
-    border-radius: var(--sl-radius-md);
-    padding: 1rem;
-  }
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .linkedin-slot {
+.linkedin-slot {
   background: var(--sl-surface);
   border: 1px solid var(--sl-border);
   border-radius: var(--sl-radius-md);
   padding: 1rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
 }
