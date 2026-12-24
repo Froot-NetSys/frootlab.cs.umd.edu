@@ -6,7 +6,16 @@
 
 [![FROOT Lab homepage](.github/readme/home.webp)](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)
 
-[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp) · [People screenshot](.github/readme/people.webp) · [Alumni](.github/readme/alumni.webp) · [Join us screenshot](.github/readme/join.webp)
+| Page | Desktop | Mobile |
+| --- | --- | --- |
+| Home | [Desktop](.github/readme/home.webp) | [Mobile](.github/readme/home-mobile.webp) |
+| News | [Desktop](.github/readme/news.webp) | [Mobile](.github/readme/news-mobile.webp) |
+| Research | [Desktop](.github/readme/projects.webp) | [Mobile](.github/readme/projects-mobile.webp) |
+| Publications | [Desktop](.github/readme/publications.webp) | [Mobile](.github/readme/publications-mobile.webp) |
+| People | [Desktop](.github/readme/people.webp) | [Mobile](.github/readme/people-mobile.webp) |
+| Join us | [Desktop](.github/readme/join.webp) | [Mobile](.github/readme/join-mobile.webp) |
+
+[Full homepage](.github/readme/full.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Alumni](.github/readme/alumni.webp)
 
 This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. [Compare both proposals](https://samfisheryu.github.io/frootlab.cs.umd.edu/). GitHub Pages serves a review snapshot of this branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
 
