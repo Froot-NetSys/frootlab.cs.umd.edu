@@ -74,19 +74,17 @@ li a:hover { text-decoration: none; }
 li span { color: var(--red); font-size: .95rem; }
 h3 { font-size: clamp(1.1rem,1.4vw,1.44rem); line-height: 1.24; letter-spacing: -.022em; font-weight: 500; }
 .portraits img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: .5rem; }
-#join { border-top: 1px solid #a19e96; padding-top: 1.35rem; }
 section > a { display: inline-block; margin: .7rem 0 0; }
-#join h2 { margin-bottom: .8rem; }
 footer p { margin-top: .6rem; }
 @media(max-width:930px){
-  body { grid-template-columns: 29% 1fr; }
+  body { grid-template-columns: 29% minmax(0,1fr); }
   header p { max-width: 11rem; }
   li a { grid-template-columns: 1fr; gap: .45rem; }
 }
 @media(max-width:740px){
   body { display: block; margin-top: 1.25rem; }
   header { position: static; display: grid; grid-template-columns: auto 1fr; margin-bottom: 1.5rem; }
-  header p { text-wrap: balance; margin: 0; font-size: .83rem; text-align: right; align-self: end; justify-self: end; }
+  header p { max-width: none; text-wrap: balance; margin: 0; font-size: .83rem; text-align: right; align-self: end; justify-self: end; }
   header nav { display: flex; justify-content: space-between; grid-column: 1/-1; margin-top: 1.6rem; font-size: clamp(.91rem,4vw,1.12rem); }
   .github { display: none; }
   figure img { aspect-ratio: 1.8; }
@@ -97,20 +95,3 @@ footer p { margin-top: .6rem; }
 }
 
 .intro p { text-wrap: balance; }
-#join p { max-width: 62ch; line-height: 1.55; }
-#join a { margin-right: 1rem; }
-.linkedin { margin-top: clamp(2rem, 3vw, 3rem); }
-.linkedin-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 1.25rem;
-  margin-top: 1.4rem;
-}
-.linkedin-slot iframe { display: block; width: 100%; max-width: 504px; margin-inline: auto; border: 0; }
-.linkedin-slot { container-type: inline-size; }
-@container (max-width: 420px) {
-  .linkedin-slot iframe[height="578"] { height: 624px; }
-}
-@container (max-width: 340px) {
-  .linkedin-slot iframe[height="578"] { height: 705px; }
-}

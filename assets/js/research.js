@@ -22,21 +22,27 @@
   window.addEventListener('hashchange', openLinkedProject);
 
   const buttons = [...document.querySelectorAll('.area-list button')];
-  const links = document.querySelectorAll('.archive-links a');
+  const archive = document.querySelector('.archive-links');
+  const links = archive.querySelectorAll('a');
   const index = document.querySelector('#paper-index');
-  const url = new URL(location.href);
-  let papers;
+  const reset = document.querySelector('.reset-areas');
+  const areaFromURL = () => buttons.find(b => b.value === new URL(location.href).searchParams.get('area'));
+  let papers = [];
 
   function showArea(active) {
+    const categories = active?.dataset.cats.split(' ');
     for (const button of buttons) button.setAttribute('aria-pressed', String(button === active));
-    const categories = active.dataset.cats.split(' ');
+    reset.hidden = !active;
+    archive.hidden = !active;
     for (const link of links) {
-      link.hidden = !categories.includes(new URL(link.href).searchParams.get('cat'));
+      link.hidden = !categories?.includes(new URL(link.href).searchParams.get('cat'));
     }
-    if (!papers) return;
 
-    // Primary tags keep multi-topic papers from leading several reading lists.
-    const recent = papers.filter(paper => categories.includes(paper.categories[0])).slice(0, 3);
+    // An unfiltered index shows the latest work across the lab. Each area
+    // uses its primary tags and reserves the fourth row for the archive.
+    const recent = active
+      ? papers.filter(paper => categories.includes(paper.categories[0])).slice(0, 3)
+      : papers.slice(0, 4);
     const rows = recent.map(paper => {
       const row = document.createElement('a');
       row.href = 'publications.html#' + encodeURIComponent(paper.key);
@@ -48,18 +54,22 @@
     index.replaceChildren(...rows);
   }
 
-  const initial = buttons.find(button => button.value === url.searchParams.get('area')) || buttons[0];
-  showArea(initial);
-  for (const button of buttons) {
+  for (const button of [...buttons, reset]) {
     button.addEventListener('click', () => {
-      showArea(button);
-      url.searchParams.set('area', button.value);
+      const url = new URL(location.href);
+      if (button === reset) url.searchParams.delete('area');
+      else url.searchParams.set('area', button.value);
       history.replaceState(null, '', url);
+      showArea(areaFromURL());
+      if (button === reset) buttons[0].focus({ preventScroll: true });
     });
   }
 
+  showArea(areaFromURL());
   index.addEventListener('papers-ready', event => {
-    papers = event.detail.sort((a, b) => b.year - a.year);
-    showArea(buttons.find(button => button.getAttribute('aria-pressed') === 'true'));
+    papers = event.detail.filter(paper => paper.authors.slice(-2).some(
+      author => /^(?:Alan )?Zaoxing (?:Alan )?Liu[*†‡]*$/i.test(author)
+    )).sort((a, b) => b.year - a.year);
+    showArea(areaFromURL());
   }, { once: true });
 })();

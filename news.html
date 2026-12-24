@@ -7,8 +7,10 @@
   <title>News | FROOT Lab</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
   <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
-  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224d2">
+  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/linkedin.css?v=20261224d3">
+  <script src="assets/js/linkedin.js?v=20261224d3" defer></script>
   <script type="speculationrules">
     {
       "prefetch": [{
@@ -22,13 +24,13 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="masthead">
   <a class="wordmark" href="index.html" aria-label="Froot Lab home"><img src="assets/img/logo/froot-lab.png" alt="Froot Lab" width="1254" height="1254"></a>
-  <a href="https://www.cs.umd.edu/" class="school">Department of Computer Science<br>University of Maryland</a>
+  <a href="https://www.cs.umd.edu/" class="school">@&nbsp;Department of Computer Science<br>University of Maryland</a>
   <nav aria-label="Lab">
     <a href="news.html" aria-current="page">News</a>
     <a href="projects.html">Research</a>
     <a href="publications.html">Publications</a>
     <a href="team.html">People</a>
-    <a href="index.html#join">Join us</a>
+    <a href="join.html">Join us</a>
   </nav>
   <a href="https://github.com/Froot-NetSys" class="github">GitHub</a>
 </header>
@@ -36,11 +38,33 @@
 <main class="section" id="main">
   <div class="wrap">
     <h1 class="section-title">News</h1>
-    <p class="section-intro">Awards, talks, releases, and milestones from the lab, most recent first.</p>
+    <aside class="linkedin" id="linkedin" aria-label="Selected posts from Prof. Liu">
+      <div class="post-directory">
+        <h2>From LinkedIn</h2>
+        <a class="profile-link" href="https://www.linkedin.com/in/zaoxing/recent-activity/all/">Prof. Liu’s posts</a>
+        <div class="post-list"></div>
+        <div class="post-controls" hidden>
+          <button type="button" aria-label="Previous post">←</button>
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="Next post">→</button>
+        </div>
+      </div>
+      <div class="linkedin-grid" tabindex="0" aria-label="LinkedIn posts" role="group" data-feed="assets/data/linkedin.json">
+        <div class="linkedin-slot" data-title="Postdoctoral positions at UMD">
+          <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7498150496646352896"
+                  height="578" width="504" allowfullscreen title="LinkedIn post: the lab is recruiting postdoctoral researchers"></iframe>
+        </div>
+        <div class="linkedin-slot" data-title="Introducing Deep Model Inspection">
+          <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7496234053923233792?collapsed=1"
+                  height="490" width="504" allowfullscreen title="LinkedIn post: introducing DMI, Deep Model Inspection"></iframe>
+        </div>
+      </div>
+    </aside>
 
     <div class="content-shell page-content">
       <h2>2026</h2>
       <ul class="pub-list news-list" role="list">
+        <li id="optcc-news"><span class="news-date">December 2026</span> <span class="news-text"><a href="publications.html#optcc">OptCC</a> to appear in ICLR ’27. Congratulations to Peiqing and the team!</span></li>
         <li id="nsf-pcl"><span class="news-date">July 2026</span> <span class="news-text">Excited to receive an <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2607564" target="_blank" rel="noopener">NSF PCL award</a> to work on AI acceleration for <a href="https://today.umd.edu/nsf-awards-umd-17-3m-to-establish-autonomous-biomanufacturing-lab" target="_blank" rel="noopener">autonomous biomanufacturing</a>! Thanks, NSF!</span></li>
         <li><span class="news-date">July 2026</span> <span class="news-text"><a href="publications.html#r2cc">R2CC</a> to appear in NSDI '27. Congrats to the team!</span></li>
         <li id="career"><span class="news-date">May 2026</span> <span class="news-text">Honored to receive the <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2544434" target="_blank" rel="noopener">NSF CAREER Award</a>! Thanks, NSF!</span></li>
@@ -103,33 +127,6 @@
         <li><span class="news-date">February 2021</span> <span class="news-text"><a href="publications.html#jaqen">Jaqen</a> to appear in USENIX Security '21.</span></li>
         <li><span class="news-date">January 2021</span> <span class="news-text">Started at Boston University for a new adventure.</span></li>
       </ul>
-    </div>
-
-    <h2 class="section-subtitle">From LinkedIn</h2>
-    <p class="section-intro">
-      Selected posts from Prof. Liu's <a href="https://www.linkedin.com/in/zaoxing/" target="_blank" rel="noopener">LinkedIn</a>.
-    </p>
-    <!--
-      To pin a post: open it on LinkedIn -> ... menu on the post -> "Embed this post"
-      -> copy the <iframe> code LinkedIn gives you -> add it as a new .linkedin-slot
-      block here, alongside the ones already there, and give its title the post's
-      topic so screen-reader users can tell the embeds apart, e.g.:
-        <div class="linkedin-slot">
-          <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:XXXXXXXXXXXXXXXXXXX"
-                  height="399" width="504" frameborder="0" allowfullscreen title="LinkedIn post: topic of the post"></iframe>
-        </div>
-      This shows real LinkedIn content (likes/comments update live), but doesn't
-      sync automatically -- add new posts here by hand as they're published.
-    -->
-    <div class="linkedin-grid">
-      <div class="linkedin-slot">
-        <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7498150496646352896"
-                height="578" width="504" frameborder="0" allowfullscreen title="LinkedIn post: the lab is recruiting postdoctoral researchers"></iframe>
-      </div>
-      <div class="linkedin-slot">
-        <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7496234053923233792?collapsed=1"
-                height="490" width="504" frameborder="0" allowfullscreen title="LinkedIn post: introducing DMI, Deep Model Inspection"></iframe>
-      </div>
     </div>
   </div>
 </main>

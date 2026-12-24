@@ -712,7 +712,7 @@
       if (index) {
         var papers = entries.map(function (e) {
           return { key: e.key, title: clean(e.fields.title), venue: venueText(e),
-            year: yearOf(e), categories: categoriesOf(e).map(slug) };
+            year: yearOf(e), authors: splitAuthors(e.fields.author), categories: categoriesOf(e).map(slug) };
         });
         index.dispatchEvent(new CustomEvent('papers-ready', { detail: papers }));
         return;

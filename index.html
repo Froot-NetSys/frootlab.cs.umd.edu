@@ -8,21 +8,22 @@
   <title>FROOT Lab — University of Maryland, College Park</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
   <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
-  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d">
-  <link rel="stylesheet" href="assets/css/home.css?v=20261224d">
-  <script src="assets/js/linkedin.js?v=20261224d" defer></script>
+  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/home.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/linkedin.css?v=20261224d3">
+  <script src="assets/js/linkedin.js?v=20261224d3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header>
     <h1><a class="wordmark" href="index.html" aria-label="Froot Lab home"><img src="assets/img/logo/froot-lab.png" alt="Froot Lab" width="1254" height="1254"></a></h1>
-    <p><a href="https://www.cs.umd.edu/">Department of Computer Science<br>University of Maryland</a></p>
+    <p><a href="https://www.cs.umd.edu/">@&nbsp;Department of Computer Science<br>University of Maryland</a></p>
     <nav aria-label="Lab">
       <a href="news.html">News</a>
       <a href="projects.html">Research</a>
       <a href="publications.html">Publications</a>
       <a href="team.html">People</a>
-      <a href="#join">Join us</a>
+      <a href="join.html">Join us</a>
     </nav>
     <a class="github" href="https://github.com/Froot-NetSys">GitHub</a>
   </header>
@@ -40,21 +41,27 @@
         <h2>Lab news</h2><a href="news.html">News archive</a>
       </div>
         <ul>
+          <li><a href="publications.html#optcc"><span>December 2026</span><h3>OptCC accepted to ICLR ’27</h3></a></li>
           <li><a href="news.html#nsf-pcl"><span>July 2026</span><h3>NSF PCL award received</h3></a></li>
           <li><a href="publications.html#r2cc"><span>July 2026</span><h3>R2CC accepted to NSDI ’27</h3></a></li>
-          <li><a href="news.html#career"><span>May 2026</span><h3>Prof. Liu receives the NSF CAREER Award</h3></a></li>
         </ul>
       <aside class="linkedin" id="linkedin" aria-label="Selected posts from Prof. Liu">
-        <div class="heading">
+        <div class="post-directory">
           <h2>From LinkedIn</h2>
-          <a href="https://www.linkedin.com/in/zaoxing/recent-activity/all/">Prof. Liu’s posts</a>
+          <a class="profile-link" href="https://www.linkedin.com/in/zaoxing/recent-activity/all/">Prof. Liu’s posts</a>
+          <div class="post-list"></div>
+          <div class="post-controls" hidden>
+            <button type="button" aria-label="Previous post">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Next post">→</button>
+          </div>
         </div>
-        <div class="linkedin-grid" data-feed="assets/data/linkedin.json">
-          <div class="linkedin-slot">
+        <div class="linkedin-grid" tabindex="0" aria-label="LinkedIn posts" role="group" data-feed="assets/data/linkedin.json">
+          <div class="linkedin-slot" data-title="Postdoctoral positions at UMD">
             <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7498150496646352896"
                     height="578" width="504" allowfullscreen title="LinkedIn post: the lab is recruiting postdoctoral researchers"></iframe>
           </div>
-          <div class="linkedin-slot">
+          <div class="linkedin-slot" data-title="Introducing Deep Model Inspection">
             <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7496234053923233792?collapsed=1"
                     height="490" width="504" allowfullscreen title="LinkedIn post: introducing DMI, Deep Model Inspection"></iframe>
           </div>
@@ -93,13 +100,6 @@
           <a href="projects.html?area=operations">Recent papers</a>
         </div>
       </details>
-    </section>
-    <section id="join">
-      <h2>Join us</h2>
-      <p>Come build next-generation cloud and AI systems with us at the University of Maryland. Self-motivated interns and PhD applicants are especially encouraged to reach out.</p>
-      <a href="assets/files/UMD-PhD-Recruit.pdf">PhD recruitment brief</a>
-      <a href="assets/files/Why-UMD.pdf">Why UMD?</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5gPfwPG82GaYa3pOHnHAAjatavdDkvLAQxPf22k6zKhtgsA/viewform">Interest form</a>
     </section>
     <footer>
       <a href="https://github.com/Froot-NetSys">FROOT Lab on GitHub</a>

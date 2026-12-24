@@ -2,11 +2,11 @@
 
 # FROOT Lab · Design D · Campus and research
 
-**[Open the live branch preview](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)** · [News](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/news.html) · [Research](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/projects.html) · [Publications](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/publications.html) · [People](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/team.html)
+**[Open the live branch preview](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)** · [News](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/news.html) · [Research](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/projects.html) · [Publications](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/publications.html) · [People](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/team.html) · [Join us](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/join.html)
 
 [![FROOT Lab homepage](.github/readme/home.webp)](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)
 
-[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp) · [People screenshot](.github/readme/people.webp)
+[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp) · [People screenshot](.github/readme/people.webp) · [Join us screenshot](.github/readme/join.webp)
 
 This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. [Compare both proposals](https://samfisheryu.github.io/frootlab.cs.umd.edu/). GitHub Pages serves a review snapshot of this branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
 
@@ -32,7 +32,7 @@ This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the Unive
 This static site replaces the lab's previous WordPress install. The site serves plain HTML, CSS and JavaScript with no build step.
 
 - **Publications from one BibTeX file.** The Publications page renders `publications.bib` with search, category, type and year filters, clickable topic tags, thumbnails and shareable filtered URLs.
-- **Research directory.** Four areas on the homepage open corresponding reading lists on the research page. Recent papers use each entry’s first category, sorted by year and then file order. The site uses a light palette throughout.
+- **Research directory.** Four areas on the homepage open corresponding reading lists on the research page. Recent papers shows the four newest works with Prof. Liu as the last or second-to-last author, ordered by year and then bibliography order. Selecting an area shows the three newest matches using the first category. The full archive retains all authorship positions. The site uses a light palette throughout.
 - **Accessible by default.** The site has a skip link, an ordered heading outline and visible keyboard focus, and it turns off hover motion for people who prefer reduced motion.
 
 ## Quick start
@@ -49,22 +49,23 @@ Then open <http://localhost:8000>. The Publications page fetches its `.bib` file
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page with news, research and recruiting |
+| `index.html` | Home page with news, LinkedIn and research |
 | `news.html` | Full news history, plus pinned LinkedIn posts |
 | `projects.html` | Open-source projects and research thrusts |
 | `publications.html` | Publications page shell; the list itself is rendered from the `.bib` file |
 | `team.html` | Team roster, alumni and collaborators |
+| `join.html` | PhD, internship and postdoctoral information |
 | `assets/css/style.css` | Interior pages and responsive navigation |
 | `assets/css/home.css` | Homepage layout and responsive navigation |
 | `assets/js/publications.js` | BibTeX reader and renderer for `publications.html`, with search and filters |
 | `assets/data/publications.bib` | Every publication, one BibTeX entry each. Edit this file, not the HTML |
 | `assets/js/research.js` | Research areas and reading lists |
-| `assets/js/linkedin.js` | Homepage post embeds |
+| `assets/js/linkedin.js` | Home and News post navigation |
 | `assets/img/logo/` | Logo system; [its README](assets/img/logo/README.md) covers variants and usage |
 | `assets/img/publications/` | Publication thumbnails; see [its README](assets/img/publications/README.md) |
 | `assets/img/research/` | Original area diagrams and R2CC and DMXLab illustrations. ProjectASAP uses the [AsapDB mark](https://projectasap.github.io/assets/img/brand/asapdb-mark.svg). Faultline uses its [site icon](https://faultline-project.github.io/website/icon.svg) with a tighter viewBox. |
 | `assets/img/team/`, `assets/img/sponsors/` | Team photos and sponsor logos |
-| `assets/files/` | Recruiting PDFs linked from the Join the Lab section |
+| `assets/files/` | Recruiting PDFs linked from the Join us page |
 | `.github/readme/` | Screenshots used in this README only (not part of the site) |
 
 <p align="right"><a href="#readme-top">Back to top</a></p>
@@ -148,11 +149,9 @@ Use a square photo of about 400×400. Until a photo exists, replace the `<img>` 
 
 ### Pin a LinkedIn post
 
-Use LinkedIn’s **Embed this post** command for a public post. Copy the official iframe into a `.linkedin-slot` in `news.html` with a descriptive title.
+Both the homepage and News read the ordered list of public post IDs in `assets/data/linkedin.json`. To pin a post, use LinkedIn’s **Embed this post** command and copy the URN from its URL into this list. Update the corresponding `.linkedin-slot` in both HTML files with the official iframe, a descriptive frame title and a short `data-title` for the navigation. The embedded posts still work if the feed is unavailable.
 
-The homepage displays the two selected posts under Lab news using LinkedIn’s official embeds. The initial selection also works without JavaScript. When changing the selection manually, update the two frames in `index.html` and the ordered IDs in `assets/data/linkedin.json`. The news archive keeps its own pinned selection.
-
-#### Optional refresh for the homepage
+#### Optional refresh for both pages
 
 Automatic discovery is off by default. It requires an approved application with [LinkedIn Posts API access](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api) and Prof. Liu's authorization for `r_member_social`.
 

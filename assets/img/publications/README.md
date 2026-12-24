@@ -6,6 +6,14 @@ One image per paper, named after its citation key in `assets/data/publications.b
 
 - Shape: 16:10 landscape; about 640×400 px is plenty (shown at 160×100, sharp on high-DPI screens).
 - Format: JPEG for photos and figures, PNG or SVG for diagrams with flat colours. Keep files under ~150 KB.
-- Content: the paper's key figure or system diagram works well; images are cropped to fill the frame, so keep the subject centred.
+- Content: the paper's key figure or system diagram works well; the frame fits the whole image to keep labels visible.
 
 Papers without an `image` show a placeholder with the venue and year.
+
+## Recent figure sources
+
+The [faculty bibliography](https://zaoxing.github.io/publications/) supplies publication titles and venues. The figures below were rendered directly from the linked papers.
+
+- `optcc.png` uses Figure 1 of the [OptCC preprint](https://arxiv.org/pdf/2606.01680). The preprint has an earlier title.
+- `r2cc.jpg` uses Figure 3 of the [R2CC preprint](https://arxiv.org/pdf/2512.25059).
+- `gastric-multiomics.jpg` uses the graphical abstract from [Cell Reports Medicine](https://zaoxing.github.io/papers/2026/CellMedicine_Omics.pdf).

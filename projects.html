@@ -7,8 +7,8 @@
   <title>Research | FROOT Lab</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
   <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
-  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224d2">
+  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224d3">
   <script type="speculationrules">
     {
       "prefetch": [{
@@ -22,13 +22,13 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="masthead">
   <a class="wordmark" href="index.html" aria-label="Froot Lab home"><img src="assets/img/logo/froot-lab.png" alt="Froot Lab" width="1254" height="1254"></a>
-  <a href="https://www.cs.umd.edu/" class="school">Department of Computer Science<br>University of Maryland</a>
+  <a href="https://www.cs.umd.edu/" class="school">@&nbsp;Department of Computer Science<br>University of Maryland</a>
   <nav aria-label="Lab">
     <a href="news.html">News</a>
     <a href="projects.html" aria-current="page">Research</a>
     <a href="publications.html">Publications</a>
     <a href="team.html">People</a>
-    <a href="index.html#join">Join us</a>
+    <a href="join.html">Join us</a>
   </nav>
   <a href="https://github.com/Froot-NetSys" class="github">GitHub</a>
 </header>
@@ -39,7 +39,10 @@
 
     <section class="research-index" aria-label="Papers by research area">
       <div>
-        <h2>Research areas</h2>
+        <div class="index-heading">
+          <h2>Research areas</h2>
+          <button class="reset-areas" type="button" hidden>All areas</button>
+        </div>
         <div class="area-list">
           <button type="button" value="networks" data-cats="network-telemetry programmable-networks">
             <img src="assets/img/research/networks.svg" width="112" height="72" alt="">
@@ -60,9 +63,12 @@
         </div>
       </div>
       <div>
-        <h2>Recent papers</h2>
+        <div class="index-heading">
+          <h2>Recent papers</h2>
+          <a href="publications.html">All publications</a>
+        </div>
         <div id="paper-index" aria-live="polite"></div>
-        <nav class="archive-links" aria-label="Browse all papers by topic">
+        <nav hidden class="archive-links" aria-label="Browse all papers by topic">
           <a href="publications.html?cat=network-telemetry">Network telemetry</a>
           <a href="publications.html?cat=programmable-networks">Programmable networks</a>
           <a href="publications.html?cat=systems-for-ai">Systems for AI</a>
@@ -144,7 +150,7 @@
     <p class="footer-university"><a href="https://www.cs.umd.edu/" target="_blank" rel="noopener">University of Maryland,<br>Department of Computer Science</a></p>
   </div>
 </footer>
-<script src="assets/js/research.js?v=20261224d2"></script>
-<script src="assets/js/publications.js?v=20261224d"></script>
+<script src="assets/js/research.js?v=20261224d3"></script>
+<script src="assets/js/publications.js?v=20261224d3"></script>
 </body>
 </html>
