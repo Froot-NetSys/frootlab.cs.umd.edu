@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-# FROOT Lab · Design D · Campus and research
+# FROOT Lab · Design D3 · Lab and campus
 
 **[Open the live branch preview](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)** · [News](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/news.html) · [Research](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/projects.html) · [Publications](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/publications.html) · [People](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/team.html) · [Join us](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/join.html)
 
@@ -57,6 +57,7 @@ Then open <http://localhost:8000>. The Publications page fetches its `.bib` file
 | `join.html` | PhD, internship and postdoctoral information |
 | `assets/css/style.css` | Interior pages and responsive navigation |
 | `assets/css/home.css` | Homepage layout and responsive navigation |
+| `assets/js/photos.js` | Open the lab and campus photos at full size |
 | `assets/js/publications.js` | BibTeX reader and renderer for `publications.html`, with search and filters |
 | `assets/data/publications.bib` | Every publication, one BibTeX entry each. Edit this file, not the HTML |
 | `assets/js/research.js` | Research areas and reading lists |

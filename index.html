@@ -9,9 +9,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
   <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
   <link rel="stylesheet" href="assets/css/brand.css?v=20261224d3">
-  <link rel="stylesheet" href="assets/css/home.css?v=news5">
+  <link rel="stylesheet" href="assets/css/home.css?v=d3">
   <link rel="stylesheet" href="assets/css/linkedin.css?v=posts5">
   <script src="assets/js/linkedin.js?v=posts5" defer></script>
+  <script src="assets/js/photos.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -28,13 +29,23 @@
     <a class="github" href="https://github.com/Froot-NetSys">GitHub</a>
   </header>
   <main id="main">
-    <figure>
-      <img src="assets/img/iribe.jpg" width="3000" height="1858" alt="The angular glass and brick façade of the Iribe Center at Maryland">
-      <figcaption>Brendan Iribe Center <span>College Park, MD</span></figcaption>
-    </figure>
-    <div class="intro">
-      <p>We design and evaluate next-generation cloud and AI infrastructure to make computing robust for society.</p>
-      <div>Led by <a href="https://zaoxing.github.io/">Prof. Alan Zaoxing Liu</a></div>
+    <div class="story">
+      <div class="intro">
+        <p>We design and evaluate next-generation cloud and AI infrastructure to make computing robust for society.</p>
+        <div>Led by <a href="https://zaoxing.github.io/">Prof. Alan Zaoxing Liu</a></div>
+      </div>
+      <figure class="group">
+        <button class="photo" aria-label="Enlarge photo of Froot Lab dinner" aria-haspopup="dialog">
+          <img src="assets/img/lab-dinner.webp" width="2250" height="3000" fetchpriority="high" alt="Froot Lab members gathered around a long table at dinner">
+        </button>
+        <figcaption>Froot Lab dinner</figcaption>
+      </figure>
+      <figure class="building">
+        <button class="photo" aria-label="Enlarge photo of Brendan Iribe Center" aria-haspopup="dialog">
+          <img src="assets/img/iribe.jpg" width="3000" height="1858" alt="The angular glass and brick façade of the Iribe Center at Maryland">
+        </button>
+        <figcaption>Brendan Iribe Center</figcaption>
+      </figure>
     </div>
     <section id="updates">
       <div class="heading">
@@ -117,5 +128,9 @@
       <p><a href="https://commons.wikimedia.org/wiki/File:Iribe_Center_UMD_College_Park_MD.jpg">Iribe Center photograph by Blacktupelo</a>, cropped under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </footer>
   </main>
+  <dialog class="enlargement" aria-label="Full photograph">
+    <img alt="">
+    <button type="button" aria-label="Close photograph" autofocus>×</button>
+  </dialog>
 </body>
 </html>
