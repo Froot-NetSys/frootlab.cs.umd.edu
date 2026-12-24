@@ -7,7 +7,8 @@
 %
 % Standard BibTeX fields used:
 %   title, author (separated by " and "), year, booktitle (for @inproceedings),
-%   journal (for @article), url (link shown as "Paper").
+%   journal (for @article), url (arXiv URLs are labeled automatically).
+%   eprint = arXiv ID when a separate proceedings or journal URL is available.
 % Extra fields understood by the renderer:
 %   venue  = short display name for the venue, e.g. {USENIX NSDI}. If absent,
 %            booktitle/journal is shown. Conference venues get a 'YY suffix.
@@ -46,6 +47,59 @@
   url       = {https://arxiv.org/pdf/2512.25059},
   code      = {https://github.com/r2cc-project/R-2CCL},
   note      = {To appear}
+}
+
+@misc{mint,
+  title     = {MINT: Online Monitoring of Model Internals During Distributed LLM Training},
+  author    = {Sixian Xiong and Nengneng Yu and Yibo Zhao and Wei Wang and Zaoxing Liu},
+  howpublished= {arXiv preprint},
+  year      = {2026},
+  category  = {Systems for AI},
+  image     = {assets/img/publications/mint.jpg},
+  url       = {https://arxiv.org/abs/2612.29748}
+}
+
+@misc{safeserve,
+  title     = {SafeServe: Securing LLM Agents via Introspective Serving},
+  author    = {Yibo Zhao and Yunze Zhao and Nengneng Yu and Sixian Xiong and Zaoxing Liu},
+  howpublished= {arXiv preprint},
+  year      = {2026},
+  category  = {Security \& Privacy, Systems for AI},
+  image     = {assets/img/publications/safeserve.jpg},
+  url       = {https://arxiv.org/abs/2612.25579},
+  code      = {https://github.com/ProjectDMX/SafeServe}
+}
+
+@misc{bigrabbit,
+  title     = {BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching},
+  author    = {Nengneng Yu and Peiqing Chen and Yuchen You and Sixian Xiong and Yibo Zhao and Lin Yang and Zaoxing Liu},
+  howpublished= {arXiv preprint},
+  year      = {2026},
+  category  = {Systems for AI},
+  image     = {assets/img/publications/bigrabbit.jpg},
+  url       = {https://arxiv.org/abs/2612.22935},
+  code      = {https://github.com/ProjectDMX/BigRabbit}
+}
+
+@misc{miso,
+  title     = {Multi-Signal Internal-State Online Quality Monitoring for LLM Serving},
+  author    = {Yibo Zhao and Nengneng Yu and Sixian Xiong and Yunze Zhao and Zaoxing Liu},
+  howpublished= {arXiv preprint},
+  year      = {2026},
+  category  = {Systems for AI, AI for Operations},
+  image     = {assets/img/publications/miso.jpg},
+  url       = {https://arxiv.org/abs/2612.03021}
+}
+
+@misc{dmi-lib,
+  title     = {Enabling Performant and Flexible Model-Internal Observability for LLM Inference},
+  author    = {Nengneng Yu and Sixian Xiong and Yibo Zhao and Wei Wang and Zaoxing Liu},
+  howpublished= {arXiv preprint},
+  year      = {2026},
+  category  = {Systems for AI},
+  image     = {assets/img/publications/dmi-lib.jpg},
+  url       = {https://arxiv.org/abs/2605.11093},
+  code      = {https://github.com/ProjectDMX/DMI}
 }
 
 @inproceedings{zk-analytics,
@@ -149,6 +203,8 @@
   year      = {2025},
   category  = {Approximate Analytics},
   image     = {assets/img/publications/promsketch.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {2505.10560},
   url       = {https://zaoxing.github.io/papers/2025/VLDB25_PromSketch.pdf},
   code      = {https://github.com/Froot-NetSys/PromSketch-Standalone}
 }
@@ -194,6 +250,8 @@
   year      = {2025},
   category  = {Network Telemetry},
   image     = {assets/img/publications/telemetry-survey.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {2311.02636},
   url       = {https://zaoxing.github.io/papers/2025/Telemetry_Survey_CSUR.pdf}
 }
 
@@ -251,6 +309,7 @@
   year      = {2024},
   category  = {Systems for AI},
   image     = {assets/img/publications/gear.jpg},
+  url       = {https://arxiv.org/abs/2403.05527},
   award     = {Best Paper Candidate}
 }
 
@@ -364,6 +423,8 @@
   year      = {2022},
   category  = {Approximate Analytics, Network Telemetry},
   image     = {assets/img/publications/hydra.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {2208.04927},
   url       = {https://zaoxing.github.io/papers/2022/VLDB22_Hydra.pdf}
 }
 
@@ -430,6 +491,8 @@
   year      = {2021},
   category  = {Network Telemetry},
   image     = {assets/img/publications/sketchy-adoption.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {2012.06001},
   url       = {https://zaoxing.github.io/papers/2021/TaPoPF21_Sketching.pdf},
   note      = {Open-problem paper}
 }
@@ -475,6 +538,8 @@
   year      = {2020},
   category  = {Network Telemetry, Programmable Networks},
   image     = {assets/img/publications/lean-algorithms.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {1911.06951},
   url       = {https://zaoxing.github.io/papers/2020/APoCS20_Lean.pdf}
 }
 
@@ -518,6 +583,8 @@
   year      = {2019},
   category  = {Programmable Networks},
   image     = {assets/img/publications/distcache.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {1901.08200},
   url       = {https://zaoxing.github.io/papers/2019/FAST19_DistCache.pdf},
   award     = {Best Paper Award}
 }
@@ -564,6 +631,8 @@
   year      = {2018},
   category  = {Scientific Computing, Approximate Analytics},
   image     = {assets/img/publications/nbody-streaming.jpg},
+  archivePrefix = {arXiv},
+  eprint    = {1711.00975},
   url       = {https://zaoxing.github.io/papers/2018/astro_com.pdf}
 }
 

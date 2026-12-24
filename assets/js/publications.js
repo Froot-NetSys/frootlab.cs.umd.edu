@@ -217,6 +217,7 @@
     var year = clean(f.year || '');
     var isConf = /^(inproceedings|conference|proceedings|workshop)$/.test(e.type) || !!f.booktitle;
     if (v && isConf && year.length === 4) v += ' ’' + year.slice(2);
+    if (v === 'arXiv preprint' && year) v += ' · ' + year;
     return v;
   }
 
@@ -322,14 +323,23 @@
     return box;
   }
 
+  // A proceedings link and its preprint share a single bibliography record.
+  function arxivId(f) {
+    var match = (f.url || f.pdf || '').trim().match(/^https?:\/\/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i);
+    if (match) return match[1];
+    return /^arxiv$/i.test(f.archiveprefix || '') ? (f.eprint || '').trim() : '';
+  }
+
   /* Builds an entry's <li> once; paint() refreshes its search highlights
      and active tag on every filter change. */
   function buildEntry(e) {
     var f = e.fields;
     var title = clean(f.title);
     var links = [];
-    if (f.url) links.push(link(f.url.trim(), 'Paper', title));
-    else if (f.pdf) links.push(link(f.pdf.trim(), 'Paper', title));
+    var url = (f.url || f.pdf || '').trim();
+    var id = arxivId(f);
+    if (url && (!id || !/^https?:\/\/arxiv\.org\//i.test(url))) links.push(link(url, 'Paper', title));
+    if (id) links.push(link('https://arxiv.org/abs/' + id, 'arXiv', title));
     if (f.code) links.push(link(f.code.trim(), 'Code', title));
     if (f.slides) links.push(link(f.slides.trim(), 'Slides', title));
     if (f.blog) links.push(link(f.blog.trim(), 'Blog', title));
@@ -433,7 +443,9 @@
     e.pubYear = yearOf(e);
     e.pubCats = categoriesOf(e);
     e.catSlugs = e.pubCats.map(slug);
+    var id = arxivId(f);
     e.haystack = fold([
+      id ? 'arXiv:' + id : '',
       clean(f.title), splitAuthors(f.author).join(' '), venueText(e),
       clean(f.booktitle || ''), clean(f.journal || ''), clean(f.howpublished || ''),
       clean(f.note || ''), clean(f.award || ''), e.pubCats.join(' '), e.pubYear, e.key

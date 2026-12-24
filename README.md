@@ -107,6 +107,7 @@ The citation key becomes the entry's anchor, e.g. `publications.html#r2cc`. A fi
 | `title`, `author`, `year` | Standard BibTeX. Separate authors with ` and `. |
 | `booktitle` / `journal` | Venue for `@inproceedings` / `@article`. |
 | `url` | Link shown as **Paper**. |
+| `eprint` | Add the arXiv ID and `archivePrefix = {arXiv}` alongside a separate publication URL. A sole arXiv URL can go directly in `url`. |
 | `venue` | Short display name, e.g. `{USENIX NSDI}`. Conference venues get a `'YY` suffix. |
 | `code`, `blog` | Links shown as **Code** and **Blog**. |
 | `note` | Status text after the venue, e.g. `{To appear}`. |
@@ -124,7 +125,7 @@ In `news.html`, add a line at the top of the current year's list (newest first):
 <li><span class="news-date">July 2026</span> <span class="news-text"><a href="publications.html#r2cc">R2CC</a> to appear in NSDI '27. Congrats to the team!</span></li>
 ```
 
-Keep the three most recent entries in the `#updates` section of `index.html` in sync with the archive. Link each entry to its paper or an anchor in the news archive.
+Keep the four featured entries in the `#updates` section of `index.html` in sync with the archive. Link each entry to its paper or an anchor in the news archive.
 
 ### Add a team member
 

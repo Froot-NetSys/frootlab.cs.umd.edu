@@ -17,3 +17,8 @@ The [faculty bibliography](https://zaoxing.github.io/publications/) supplies pub
 - `optcc.png` uses Figure 1 of the [OptCC preprint](https://arxiv.org/pdf/2606.01680). The preprint has an earlier title.
 - `r2cc.jpg` uses Figure 3 of the [R2CC preprint](https://arxiv.org/pdf/2512.25059).
 - `gastric-multiomics.jpg` uses the graphical abstract from [Cell Reports Medicine](https://zaoxing.github.io/papers/2026/CellMedicine_Omics.pdf).
+- `mint.jpg` uses Figure 3 of [MINT: Online Monitoring of Model Internals During Distributed LLM Training](https://arxiv.org/pdf/2612.29748).
+- `safeserve.jpg` uses Figure 2 of [SafeServe: Securing LLM Agents via Introspective Serving](https://arxiv.org/pdf/2612.25579).
+- `bigrabbit.jpg` uses Figure 4 of [BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching](https://arxiv.org/pdf/2612.22935).
+- `miso.jpg` uses Figure 3 of [Multi-Signal Internal-State Online Quality Monitoring for LLM Serving](https://arxiv.org/pdf/2612.03021).
+- `dmi-lib.jpg` uses Figure 3 of [Enabling Performant and Flexible Model-Internal Observability for LLM Inference](https://arxiv.org/pdf/2605.11093).
