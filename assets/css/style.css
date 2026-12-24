@@ -621,16 +621,6 @@ body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .masthead { position: sticky; top: 3rem; align-self: start; }
-.masthead .wordmark {
-  display: block;
-  color: var(--sl-primary);
-  font-size: min(5.45vw, 5.55rem);
-  line-height: .84;
-  letter-spacing: -.059em;
-  font-weight: 700;
-  margin-left: -.05em;
-}
-.wordmark svg { width: .72em; vertical-align: -.01em; margin-left: -.08em; overflow: visible; }
 .school { margin: 1.8rem 0 3.75rem; font-size: clamp(.88rem,1.08vw,1.04rem); letter-spacing: -.012em; }
 .masthead nav {
   display: grid;
@@ -692,7 +682,6 @@ input.pub-search, select.pub-select {
 @media(max-width:740px) {
   body { display: block; margin-top: 1.25rem; }
   .masthead { position: static; display: grid; grid-template-columns: auto 1fr; margin-bottom: 2.8rem; }
-  .masthead .wordmark { font-size: 2.7rem; }
   .school { text-wrap: balance; margin: 0; font-size: .83rem; text-align: right; align-self: end; justify-self: end; }
   .masthead nav { display: flex; justify-content: space-between; grid-column: 1/-1; margin-top: 1.6rem; font-size: clamp(.91rem,4vw,1.12rem); }
   .team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

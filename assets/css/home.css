@@ -35,14 +35,6 @@ body {
   line-height: 1.35;
 }
 header { position: sticky; top: 3rem; align-self: start; }
-h1 {
-  color: var(--red);
-  font-size: min(5.45vw, 5.55rem);
-  line-height: .84;
-  letter-spacing: -.059em;
-  margin-left: -.05em;
-}
-h1 svg { display: inline; width: .72em; vertical-align: -.01em; margin-left: -.08em; overflow: visible; }
 header p { margin: 1.8rem 0 3.75rem; font-size: clamp(.88rem, 1.08vw,1.04rem); letter-spacing: -.012em; }
 header p a, li a { text-decoration: none; }
 a:hover, .intro a, section > a { color: var(--red); }
@@ -94,7 +86,6 @@ footer p { margin-top: .6rem; }
 @media(max-width:740px){
   body { display: block; margin-top: 1.25rem; }
   header { position: static; display: grid; grid-template-columns: auto 1fr; margin-bottom: 1.5rem; }
-  h1 { font-size: 2.7rem; }
   header p { text-wrap: balance; margin: 0; font-size: .83rem; text-align: right; align-self: end; justify-self: end; }
   header nav { display: flex; justify-content: space-between; grid-column: 1/-1; margin-top: 1.6rem; font-size: clamp(.91rem,4vw,1.12rem); }
   .github { display: none; }
@@ -105,7 +96,6 @@ footer p { margin-top: .6rem; }
   .heading a { font-size: .87rem; }
 }
 
-h1 a, h1 a:hover { text-decoration: none; color: inherit; }
 .intro p { text-wrap: balance; }
 #join p { max-width: 62ch; line-height: 1.55; }
 #join a { margin-right: 1rem; }
