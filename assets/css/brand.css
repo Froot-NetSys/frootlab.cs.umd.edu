@@ -1,0 +1,21 @@
+/* Show the 866 × 626 wordmark within the original 1254px square artwork. */
+.wordmark {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 866 / 626;
+}
+.wordmark img {
+  display: block;
+  position: absolute;
+  width: calc(100% * 1254 / 866);
+  max-width: none;
+  height: auto;
+  left: calc(-100% * 195 / 866);
+  top: calc(-100% * 329 / 626);
+}
+.wordmark {
+  width: clamp(5.25rem, 6.5vw, 6.5rem);
+  mix-blend-mode: screen;
+}
+.wordmark img { filter: contrast(1.04) invert(1) hue-rotate(199deg) saturate(9) brightness(1.16); }

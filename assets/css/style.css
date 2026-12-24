@@ -621,12 +621,10 @@ h1.section-title { font-size: clamp(2.35rem, 4.35vw, 3.85rem); }
 .masthead a { display: block; color: var(--sl-text); }
 .masthead nav { display: flex; gap: clamp(1.8rem, 3.6vw, 4rem); }
 .masthead nav :is(a:hover,[aria-current]) { color: var(--sl-primary); text-decoration: underline; text-underline-offset: .24em; }
-.masthead .wordmark { display: flex; align-items: center; gap: .75rem; font-size: 1.6rem; font-weight: 620; letter-spacing: -.05em; }
-.wordmark svg { color: var(--sl-primary); }
 .masthead {
   margin: auto;
   width: var(--page-width);
-  padding: 2rem 0;
+  padding: 1.6rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -667,4 +665,8 @@ input.pub-search, select.pub-select {
   border: 1px solid var(--sl-border);
   border-radius: var(--sl-radius-md);
   padding: 1rem;
+}
+
+@media (min-width: 741px) and (max-height: 880px) {
+  .masthead { padding-block: 1.2rem; }
 }

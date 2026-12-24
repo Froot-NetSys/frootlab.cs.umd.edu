@@ -1,4 +1,8 @@
-# FROOT Lab logo
+# Froot Lab logo
+
+The header uses [the supplied artwork](froot-lab.png). The original canvas is preserved. [Brand styles](../../css/brand.css) handle the visible area and contrast against the page background. The [browser icon](leaf-o.svg) uses the first “o” and its leaf.
+
+## Earlier logo assets
 
 Wordmark on a Calvert rule, closed by a berry cluster. The bars come from the
 Maryland state flag (Calvert arms), which is state heraldry in the public
@@ -6,7 +10,7 @@ domain — no official University of Maryland mark is used or modified anywhere
 in these files. The berries are a play on the lab's name; they replaced an
 earlier cross bottony node, so the Crossland arms no longer appear.
 
-## Files
+### Files
 
 | File | Use |
 |---|---|
@@ -19,7 +23,7 @@ earlier cross bottony node, so the Crossland arms no longer appear.
 | `frootlab-mark-16.svg` | Standalone mark redrawn on a 16px grid with the leaf dropped. Use at 20px and below. |
 | `frootlab-mark-bare.svg` | Berry cluster with no tile, for inline use on light backgrounds. |
 
-## Before this goes live: outline the type
+### Outlining the earlier type
 
 The wordmark is still live `<text>` with a font stack of IBM Plex Sans, Inter,
 Manrope, Helvetica, Arial. That means it renders differently on a machine missing those
@@ -47,7 +51,7 @@ roughly natural tracking inside the 240-unit rule. Above about 52 the letters
 begin to compress into each other; below about 44 the wordmark looks lost
 against the rule.
 
-## Clear space and minimum size
+### Clear space and minimum size
 
 Clear space is already baked into each artboard as padding, equal to the cap
 height of the wordmark. Don't crop it out, and don't place other elements inside
