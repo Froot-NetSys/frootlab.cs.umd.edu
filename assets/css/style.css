@@ -679,13 +679,14 @@ input.pub-search, select.pub-select {
 }
 .index-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: .5rem;
   padding-bottom: .8rem;
   border-bottom: 1px solid #a19e96;
 }
-.index-heading h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; }
+.index-heading h2 { margin: 0; }
 .index-heading a, .reset-areas {
   color: var(--sl-primary);
   font: inherit;
@@ -773,7 +774,7 @@ input.pub-search, select.pub-select {
 }
 
 /* Project directory */
-.section-subtitle { font-weight: 500; }
+.section-subtitle { font-weight: 650; }
 .project-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
 .project-heading h2 { margin: 0; }
 .project-heading a { text-decoration: underline; text-underline-offset: .18em; }

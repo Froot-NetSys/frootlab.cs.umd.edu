@@ -6,7 +6,7 @@
 
 [![FROOT Lab homepage](.github/readme/home.webp)](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)
 
-[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp) · [People screenshot](.github/readme/people.webp) · [Join us screenshot](.github/readme/join.webp)
+[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp) · [People screenshot](.github/readme/people.webp) · [Alumni](.github/readme/alumni.webp) · [Join us screenshot](.github/readme/join.webp)
 
 This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. [Compare both proposals](https://samfisheryu.github.io/frootlab.cs.umd.edu/). GitHub Pages serves a review snapshot of this branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
 
@@ -149,7 +149,7 @@ Use a square photo of about 400×400. Until a photo exists, replace the `<img>` 
 
 ### Pin a LinkedIn post
 
-Both the homepage and News read the ordered list of public post IDs in `assets/data/linkedin.json`. To pin a post, use LinkedIn’s **Embed this post** command and copy the URN from its URL into this list. Update the corresponding `.linkedin-slot` in both HTML files with the official iframe, a descriptive frame title and a short `data-title` for the navigation. The embedded posts still work if the feed is unavailable.
+Both the homepage and News read the ordered list of public post IDs in `assets/data/linkedin.json`. To pin a post, use LinkedIn’s **Embed this post** command and copy the URN from its URL into this list. Update the corresponding `.linkedin-slot` in both HTML files with the official iframe, a descriptive frame title. The embedded posts still work if the feed is unavailable. The two additional posts are Prof. Liu’s [NSF CAREER announcement](https://www.linkedin.com/posts/zaoxing_thrilled-to-receive-a-national-science-foundation-activity-7466154199525855232-xn_Y) and [NAIC workshop announcement](https://www.linkedin.com/posts/zaoxing_sigcomm-networking-ai-activity-7447449029082415104-EYtD).
 
 #### Optional refresh for both pages
 
@@ -157,7 +157,7 @@ Automatic discovery is off by default. It requires an approved application with 
 
 Run `python3 scripts/sync_linkedin.py` on a trusted host with `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_PERSON_URN` supplied in the process environment. Use the authorized member’s URN, not the public profile URL. Set `LINKEDIN_VERSION` to a supported API version if needed. Keep credentials outside Git and the web root.
 
-The script selects up to two eligible public posts and writes only their IDs to `assets/data/linkedin.json`. Errors leave the file intact. To refresh regularly, schedule the command on that host and publish the resulting JSON with the site. Renew authorization when required. No job or credentials are included in this branch.
+The script selects up to six eligible public posts and writes only their IDs to `assets/data/linkedin.json`. Errors leave the file intact. To refresh regularly, schedule the command on that host and publish the resulting JSON with the site. Renew authorization when required. No job or credentials are included in this branch.
 
 ### After changing CSS or JavaScript
 

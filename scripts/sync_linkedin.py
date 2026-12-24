@@ -1,4 +1,4 @@
-"""Publish the two most recent public posts from Prof. Liu's authorized account."""
+"""Publish the six most recent public posts from Prof. Liu's authorized account."""
 import json
 import os
 from pathlib import Path
@@ -19,7 +19,7 @@ def public_posts(items, author):
                 or not re.fullmatch(r"urn:li:(share|ugcPost):[0-9]+", entry.get("id", ""))):
             continue
         posts.append(entry["id"])
-        if len(posts) == 2:
+        if len(posts) == 6:
             break
     return posts
 

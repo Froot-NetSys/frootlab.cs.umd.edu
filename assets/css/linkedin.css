@@ -1,63 +1,76 @@
 .linkedin {
-  --ink: #1e1e1d;
-  --accent: #ad2c1b;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(58%, 504px);
-  gap: 5%;
-  margin-top: 2rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid #a19e96;
+  margin-top: 1.8rem;
   line-height: 1.35;
 }
-.linkedin h2 { font-size: 1.3rem; font-weight: 650; letter-spacing: -.025em; }
-.linkedin .profile-link { display: inline-block; color: var(--accent); margin: .6rem 0; font-size: .94rem; text-decoration: underline; text-underline-offset: .2em; }
-.linkedin button { font: inherit; color: var(--ink); border: 0; background: none; border-radius: 0; padding: 0; cursor: pointer; }
-.post-list { margin: 1.7rem 0 .75rem; }
-.post-list button {
-  width: 100%;
-  text-align: left;
-  font-size: clamp(1.05rem,1.4vw,1.4rem);
-  line-height: 1.25;
-  letter-spacing: -.02em;
-  padding: 1rem 0;
-  border-top: 1px solid #d5d5d0;
+.post-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #a19e96;
 }
-.post-list button:last-child { border-bottom: 1px solid #d5d5d0; }
-.linkedin button:is([aria-current],:hover) { color: var(--accent); }
-.post-controls:not([hidden]) { display: flex; align-items: center; gap: .5rem; }
-.post-controls span { font-size: .9rem; font-variant-numeric: tabular-nums; }
-.post-controls button { width: 44px; height: 44px; font-size: 1.55rem; }
-.post-controls button:first-child { margin-left: -.6rem; }
+.post-heading h2 { margin: 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -.025em; }
+.post-heading h2 a { color: inherit; text-decoration: none; }
+.post-controls:not([hidden]) { display: flex; }
+.post-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 1.55rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.post-heading a:hover, .post-controls button:enabled:hover { color: #ad2c1b; }
+.post-controls button:disabled { color: #aaa69d; cursor: default; }
 .linkedin-grid {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #aeaba3 transparent;
   gap: 1rem;
+  margin-top: 1rem;
   min-width: 0;
-  margin: 0;
-  align-items: flex-start;
+  scrollbar-width: none;
 }
-.linkedin-slot { flex: none; width: 100%; scroll-snap-align: start; container-type: inline-size; position: relative; }
-.linkedin-slot iframe { display: block; width: 100%; max-width: 504px; margin-inline: auto; border: 0; }
-@container (max-width: 420px) {
-  .linkedin-slot iframe[height="578"] { height: 624px; }
+.linkedin-grid::-webkit-scrollbar { display: none; }
+.linkedin-slot {
+  position: relative;
+  flex: 0 0 clamp(min(90%, 320px), 42%, 400px);
+  height: 398px;
+  overflow: hidden;
+  scroll-snap-align: start;
 }
-@container (max-width: 340px) {
-  .linkedin-slot iframe[height="578"] { height: 705px; }
+/* Give LinkedIn a full-width layout, then scale the whole embed, including type. */
+.linkedin-slot iframe {
+  display: block;
+  border: 0;
+  width: 125%;
+  max-width: none;
+  height: 125%;
+  transform: scale(.8);
+  transform-origin: top left;
 }
-/* Cross-origin frames otherwise capture horizontal swipes on phones. */
+/* Fade the preview edge when the post is taller than its viewport. */
+.linkedin-slot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2rem;
+  pointer-events: none;
+  background: linear-gradient(transparent, #fcfbf8);
+}
+@media (hover: hover) {
+  .linkedin-slot:is(:hover, :focus-within)::after { display: none; }
+}
+/* A swipe on a cross-origin frame must reach the scroll container.
+   A tap still opens the full post. */
 .post-touch-link { display: none; }
 @media (any-pointer: coarse) {
   .post-touch-link { display: block; position: absolute; inset: 0; }
 }
-@media (max-width: 1050px) {
-  .linkedin { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .post-directory { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-  .post-controls { grid-area: 1 / 2 / 3 / 3; }
-  .post-list { display: none; }
-  .linkedin .profile-link { margin: .25rem 0 0; justify-self: start; }
-  .linkedin-grid { width: min(100%,504px); justify-self: center; }
+@media (max-width: 540px) {
+  .linkedin-grid { gap: .75rem; }
+  .linkedin-slot { flex-basis: 89%; height: 386px; }
 }
