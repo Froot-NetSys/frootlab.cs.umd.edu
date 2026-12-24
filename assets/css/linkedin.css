@@ -1,40 +1,16 @@
-.linkedin {
-  margin-top: 1.8rem;
-  line-height: 1.35;
-}
-.post-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: .3rem;
-  border-bottom: 1px solid #a19e96;
-}
-.post-heading h2 { margin: 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -.025em; }
-.post-heading h2 a { color: inherit; text-decoration: none; }
-.post-controls:not([hidden]) { display: flex; }
-.post-controls button {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: 1.55rem/1 Arial, sans-serif;
-  cursor: pointer;
-}
-.post-heading a:hover, .post-controls button:enabled:hover { color: #ad2c1b; }
-.post-controls button:disabled { color: #aaa69d; cursor: default; }
+.linkedin { margin-top: 1.5rem; min-width: 0; }
 .linkedin-grid {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   gap: 1rem;
-  margin-top: 1rem;
+  margin: 0;
   min-width: 0;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: #b7b3aa transparent;
 }
-.linkedin-grid::-webkit-scrollbar { display: none; }
+.linkedin-grid.is-dragging { scroll-snap-type: none; cursor: grabbing; }
 .linkedin-slot {
   position: relative;
   flex: 0 0 clamp(min(90%, 320px), 42%, 400px);
@@ -64,11 +40,13 @@
 @media (hover: hover) {
   .linkedin-slot:is(:hover, :focus-within)::after { display: none; }
 }
-/* A swipe on a cross-origin frame must reach the scroll container.
-   A tap still opens the full post. */
-.post-touch-link { display: none; }
-@media (any-pointer: coarse) {
-  .post-touch-link { display: block; position: absolute; inset: 0; }
+/* A pointer gesture can start anywhere on an embedded post. */
+.post-link { position: absolute; inset: 0; cursor: grab; }
+.post-link:active { cursor: grabbing; }
+.post-link:focus-visible { outline-offset: -3px; }
+@media (pointer: coarse) {
+  .linkedin-grid { scrollbar-width: none; }
+  .linkedin-grid::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 540px) {
   .linkedin-grid { gap: .75rem; }

@@ -17,9 +17,6 @@
     }
   } catch { /* Use the pinned posts. */ }
 
-  const controls = section.querySelector('.post-controls');
-  const [previous, next] = controls.querySelectorAll('button');
-
   ids.forEach((id, i) => {
     let slot = pinned.get(id);
     if (!slot) {
@@ -34,18 +31,46 @@
     }
     if (grid.children[i] !== slot) grid.insertBefore(slot, grid.children[i] || null);
     const original = document.createElement('a');
-    original.className = 'post-touch-link';
+    original.className = 'post-link';
+    original.draggable = false;
+    original.target = '_blank';
+    original.rel = 'noopener';
     original.href = 'https://www.linkedin.com/feed/update/' + id + '/';
-    original.setAttribute('aria-label', slot.querySelector('iframe').title);
+    const frame = slot.querySelector('iframe');
+    frame.tabIndex = -1;
+    original.setAttribute('aria-label', frame.title);
     slot.append(original);
   });
   while (grid.children.length > ids.length) grid.lastElementChild.remove();
-  function update() {
-    const limit = grid.scrollWidth - grid.clientWidth;
-    controls.hidden = limit <= 1;
-    previous.disabled = grid.scrollLeft <= 1;
-    next.disabled = grid.scrollLeft >= limit - 1;
-  }
+
+  if (ids.length < 2) return;
+
+  // Touch and trackpads use native scrolling. A mouse drag goes to the
+  // same snap points, without following the post link when released.
+  let drag;
+  grid.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.target.closest('.post-link')) return;
+    drag = { id: event.pointerId, x: event.clientX, left: grid.scrollLeft };
+    event.target.setPointerCapture(event.pointerId);
+  });
+  grid.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = drag.x - event.clientX;
+    if (Math.abs(delta) < 5 && !drag.moved) return;
+    drag.moved = true;
+    grid.classList.add('is-dragging');
+    grid.scrollLeft = drag.left + delta;
+  });
+  grid.addEventListener('lostpointercapture', event => {
+    if (drag?.id !== event.pointerId) return;
+    grid.classList.remove('is-dragging');
+    if (drag.moved) {
+      const cancel = click => click.preventDefault();
+      grid.addEventListener('click', cancel, { once: true });
+      setTimeout(() => grid.removeEventListener('click', cancel), 0);
+    }
+    drag = null;
+  });
 
   function move(direction) {
     // Fractional widths accumulate rounding error with offsetLeft on phones.
@@ -60,15 +85,9 @@
     });
   }
 
-  if (ids.length < 2) return;
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  grid.addEventListener('scroll', update, { passive: true });
   grid.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  new ResizeObserver(update).observe(grid);
-  update();
 })();
