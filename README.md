@@ -6,7 +6,7 @@
 
 [![FROOT Lab homepage](.github/readme/home.webp)](https://samfisheryu.github.io/frootlab.cs.umd.edu/design-d/index.html)
 
-[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp)
+[Full homepage](.github/readme/full.webp) · [Mobile](.github/readme/home-mobile.webp) · [LinkedIn posts](.github/readme/linkedin.webp) · [Research screenshot](.github/readme/projects.webp) · [People screenshot](.github/readme/people.webp)
 
 This branch is a design proposal for Prof. Alan Zaoxing Liu's group at the University of Maryland. [Compare both proposals](https://samfisheryu.github.io/frootlab.cs.umd.edu/). GitHub Pages serves a review snapshot of this branch. The [lab website](https://frootlab.cs.umd.edu/) is separate.
 
@@ -62,6 +62,7 @@ Then open <http://localhost:8000>. The Publications page fetches its `.bib` file
 | `assets/js/linkedin.js` | Homepage post embeds |
 | `assets/img/logo/` | Logo system; [its README](assets/img/logo/README.md) covers variants and usage |
 | `assets/img/publications/` | Publication thumbnails; see [its README](assets/img/publications/README.md) |
+| `assets/img/research/` | Original area diagrams and R2CC and DMXLab illustrations. ProjectASAP uses the [AsapDB mark](https://projectasap.github.io/assets/img/brand/asapdb-mark.svg). Faultline uses its [site icon](https://faultline-project.github.io/website/icon.svg) with a tighter viewBox. |
 | `assets/img/team/`, `assets/img/sponsors/` | Team photos and sponsor logos |
 | `assets/files/` | Recruiting PDFs linked from the Join the Lab section |
 | `.github/readme/` | Screenshots used in this README only (not part of the site) |

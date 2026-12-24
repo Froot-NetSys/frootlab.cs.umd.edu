@@ -1,5 +1,26 @@
 // Keep the area in the URL so a homepage link can open the same reading list.
 (() => {
+  // Keep the full descriptions readable without JS and open linked awards on arrival.
+  for (const heading of document.querySelectorAll('.research-detail h3')) {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    heading.before(details);
+    details.append(summary);
+    summary.append(heading);
+    while (details.nextElementSibling?.matches('p')) details.append(details.nextElementSibling);
+  }
+
+  function openLinkedProject() {
+    const project = document.getElementById(location.hash.slice(1));
+    const details = project?.closest('.research-detail details');
+    if (details) {
+      details.open = true;
+      details.scrollIntoView();
+    }
+  }
+  openLinkedProject();
+  window.addEventListener('hashchange', openLinkedProject);
+
   const buttons = [...document.querySelectorAll('.area-list button')];
   const links = document.querySelectorAll('.archive-links a');
   const index = document.querySelector('#paper-index');

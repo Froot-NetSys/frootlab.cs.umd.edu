@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 72" fill="none" stroke="#214946" stroke-linejoin="round">
+  <title>Stacked compute layers</title>
+  <path d="M8 36v18m48-18v34m48-34v18" stroke-dasharray="2 2"/>
+  <g id="layer">
+    <path d="M9 49l46 18 47-18v4L55 71 9 53z" fill="#234f50"/>
+    <path d="M9 49l46-18 47 18-47 18z" fill="#d3e5df"/>
+    <path d="M20 45l47 17m-35-22 47 18M44 36l47 18M20 53l47-17M32 58l47-18M44 62l47-17" stroke-width=".85"/>
+  </g>
+  <use href="#layer" y="-15"/>
+  <use href="#layer" y="-30"/>
+  <path d="M32 19l23-9 24 9-24 9z" fill="#c04426" stroke="#fcfbf8" stroke-width="2"/>
+  <path d="M43 14.5l24 9m0-9-24 9" stroke="#fcfbf8"/>
+</svg>

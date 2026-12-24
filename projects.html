@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
   <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
   <link rel="stylesheet" href="assets/css/brand.css?v=20261224d">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224d2">
   <script type="speculationrules">
     {
       "prefetch": [{
@@ -41,10 +41,22 @@
       <div>
         <h2>Research areas</h2>
         <div class="area-list">
-          <button type="button" value="networks" data-cats="network-telemetry programmable-networks">Networks and measurement</button>
-          <button type="button" value="systems" data-cats="systems-for-ai">Systems for AI</button>
-          <button type="button" value="security" data-cats="security-privacy">Security and privacy</button>
-          <button type="button" value="operations" data-cats="ai-for-operations">AI for cloud operations</button>
+          <button type="button" value="networks" data-cats="network-telemetry programmable-networks">
+            <img src="assets/img/research/networks.svg" width="112" height="72" alt="">
+            Networks and measurement
+          </button>
+          <button type="button" value="systems" data-cats="systems-for-ai">
+            <img src="assets/img/research/systems.svg" width="112" height="72" alt="">
+            Systems for AI
+          </button>
+          <button type="button" value="security" data-cats="security-privacy">
+            <img src="assets/img/research/security.svg" width="112" height="72" alt="">
+            Security and privacy
+          </button>
+          <button type="button" value="operations" data-cats="ai-for-operations">
+            <img src="assets/img/research/operations.svg" width="112" height="72" alt="">
+            AI for cloud operations
+          </button>
         </div>
       </div>
       <div>
@@ -60,40 +72,34 @@
       </div>
     </section>
 
-    <h2 class="section-subtitle section-subtitle--tight">Open-source projects</h2>
-    <p class="section-intro">Code from the lab lives in the Froot-NetSys organization on <a href="https://github.com/Froot-NetSys" target="_blank" rel="noopener">GitHub</a>.</p>
+    <div class="project-heading">
+      <h2 class="section-subtitle">Open-source projects</h2>
+      <a href="https://github.com/Froot-NetSys" target="_blank" rel="noopener">Lab GitHub</a>
+    </div>
     <div class="card-grid">
-      <!--
-        Add a project card for each project, e.g.:
-        <article class="card">
-          <h3><a href="#">Project name</a></h3>
-          <p>One or two sentence description of the project.</p>
-        </article>
-      -->
       <article class="card" id="r2cc">
-        <h3><a href="https://github.com/r2cc-project/R-2CCL" target="_blank" rel="noopener">R2CC</a></h3>
+        <h3><a href="https://github.com/r2cc-project/R-2CCL" target="_blank" rel="noopener"><img src="assets/img/research/r2cc.svg" width="42" height="42" alt="">R2CC</a></h3>
         <p>A fault-tolerant collective communication library for AI clusters that keeps training jobs progressing through network failures with lossless, low-overhead failover.</p>
         <p class="card-meta"><a href="https://github.com/r2cc-project/R-2CCL" target="_blank" rel="noopener">Code</a> &middot; <a href="publications.html#r2cc">Paper</a></p>
       </article>
       <article class="card">
-        <h3><a href="https://projectdmx.github.io/" target="_blank" rel="noopener">DMXLab</a></h3>
+        <h3><a href="https://projectdmx.github.io/" target="_blank" rel="noopener"><img src="assets/img/research/dmxlab.svg" width="42" height="42" alt="">DMXLab</a></h3>
         <p>A framework for inspecting, debugging, and controlling deep learning models during inference.</p>
         <p class="card-meta"><a href="https://projectdmx.github.io/" target="_blank" rel="noopener">Project site</a></p>
       </article>
       <article class="card">
-        <h3><a href="https://projectasap.github.io/" target="_blank" rel="noopener">ProjectASAP</a></h3>
+        <h3><a href="https://projectasap.github.io/" target="_blank" rel="noopener"><img src="assets/img/research/asap.svg" width="42" height="42" alt="">ProjectASAP</a></h3>
         <p>Data pipelines designed to reduce the time and cost of processing data for AI agents.</p>
         <p class="card-meta"><a href="https://projectasap.github.io/" target="_blank" rel="noopener">Project site</a></p>
       </article>
       <article class="card">
-        <h3><a href="https://faultline-project.github.io/website/" target="_blank" rel="noopener">Faultline</a></h3>
+        <h3><a href="https://faultline-project.github.io/website/" target="_blank" rel="noopener"><img src="assets/img/research/faultline.svg" width="42" height="42" alt="">Faultline</a></h3>
         <p>An open-source project for discovering, reproducing, and analyzing failures in LLM serving infrastructure.</p>
         <p class="card-meta"><a href="https://faultline-project.github.io/website/" target="_blank" rel="noopener">Project site</a></p>
       </article>
     </div>
 
     <h2 class="section-subtitle" id="research">Funded projects</h2>
-    <p class="section-intro">Longer-running, funded research directions in the lab.</p>
     <div class="content-shell page-content research-detail">
       <h3 id="froot">FROOT: Future-Proof, Trustworthy Telemetry</h3>
       <p>With the growth of the Internet and its importance in supporting the US economy, business, health, education and other services, it is critical to ensure both high performance and high availability of the networks underlying it. Increasingly, such networks include a heterogeneous set of network switches and other devices which must be monitored and controlled in a coordinated manner. Emerging networked applications, such as cloud gaming or cloud streamed augmented reality, are expected to further stress both control systems and network monitoring by requiring real-time response to rapid changes in traffic workloads. This project aims to address the needs of future network control by enabling a network telemetry infrastructure that can provide timely, accurate, and trusted information about ongoing activities in the network.</p>
@@ -138,7 +144,7 @@
     <p class="footer-university"><a href="https://www.cs.umd.edu/" target="_blank" rel="noopener">University of Maryland,<br>Department of Computer Science</a></p>
   </div>
 </footer>
-<script src="assets/js/research.js?v=20261224d"></script>
+<script src="assets/js/research.js?v=20261224d2"></script>
 <script src="assets/js/publications.js?v=20261224d"></script>
 </body>
 </html>

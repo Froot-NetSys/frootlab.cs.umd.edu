@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Inspecting hidden model layers</title>
+  <path d="M24 1 45 12 24 23 3 12z" fill="#147870"/>
+  <path d="M3 15l19 10v22L3 36z" fill="#103f49"/>
+  <path d="M26 25l19-10v6L26 31zm0 16 19-10v5L26 47z" fill="#349689"/>
+  <path d="M30 31l17-9v6l-17 9z" fill="#e58231"/>
+</svg>

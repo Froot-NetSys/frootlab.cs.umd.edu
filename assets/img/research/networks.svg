@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 72" fill="none">
+  <title>Sampling packet streams</title>
+  <path d="M3 19H109M3 36H109M3 53H109" stroke="#52716e"/>
+  <path d="M103 16l6 3-6 3m0 11 6 3-6 3m0 11 6 3-6 3" stroke="#264944" stroke-width="1.5"/>
+  <path d="M45 4h22v64H45z" fill="#f7e5dc"/>
+  <path d="M45 4v64M67 4v64" stroke="#ac3923" stroke-dasharray="2 2"/>
+  <path d="M3 19h10m3 0h10m3 0h10m37 0h10M15 36h10m4 0h10m34 0h10m3 0h10M5 53h10m61 0h10" stroke="#235959" stroke-width="9"/>
+  <path d="M51 19h10m-10 17h10m-10 17h10" stroke="#bf4227" stroke-width="9"/>
+  <path d="M57 19h4M20 36h5m53 0h5M10 53h5m66 0h5" stroke="#daa858" stroke-width="9"/>
+</svg>
