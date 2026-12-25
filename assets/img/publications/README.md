@@ -22,3 +22,4 @@ The [faculty bibliography](https://zaoxing.github.io/publications/) supplies pub
 - `bigrabbit.jpg` uses Figure 4 of [BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching](https://arxiv.org/pdf/2612.22935).
 - `miso.jpg` uses Figure 3 of [Multi-Signal Internal-State Online Quality Monitoring for LLM Serving](https://arxiv.org/pdf/2612.03021).
 - `dmi-lib.jpg` uses Figure 3 of [Enabling Performant and Flexible Model-Internal Observability for LLM Inference](https://arxiv.org/pdf/2605.11093).
+- `grief.jpg` uses Figure 2 of [Continuous Discovery of Vulnerabilities in LLM Serving Systems with Fuzzing](https://arxiv.org/pdf/2605.11202).
