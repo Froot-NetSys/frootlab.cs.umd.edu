@@ -15,7 +15,8 @@
   venue and year until one is added.
 */
 (function () {
-  var root = document.getElementById('pub-root');
+  var index = document.getElementById('paper-index');
+  var root = index || document.getElementById('pub-root');
   if (!root) return;
 
   var BIB_URL = root.getAttribute('data-bib') || 'assets/data/publications.bib';
@@ -216,6 +217,7 @@
     var year = clean(f.year || '');
     var isConf = /^(inproceedings|conference|proceedings|workshop)$/.test(e.type) || !!f.booktitle;
     if (v && isConf && year.length === 4) v += ' ’' + year.slice(2);
+    if (v === 'arXiv preprint' && year) v += ' · ' + year;
     return v;
   }
 
@@ -321,14 +323,23 @@
     return box;
   }
 
+  // A proceedings link and its preprint share a single bibliography record.
+  function arxivId(f) {
+    var match = (f.url || f.pdf || '').trim().match(/^https?:\/\/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i);
+    if (match) return match[1];
+    return /^arxiv$/i.test(f.archiveprefix || '') ? (f.eprint || '').trim() : '';
+  }
+
   /* Builds an entry's <li> once; paint() refreshes its search highlights
      and active tag on every filter change. */
   function buildEntry(e) {
     var f = e.fields;
     var title = clean(f.title);
     var links = [];
-    if (f.url) links.push(link(f.url.trim(), 'Paper', title));
-    else if (f.pdf) links.push(link(f.pdf.trim(), 'Paper', title));
+    var url = (f.url || f.pdf || '').trim();
+    var id = arxivId(f);
+    if (url && (!id || !/^https?:\/\/arxiv\.org\//i.test(url))) links.push(link(url, 'Paper', title));
+    if (id) links.push(link('https://arxiv.org/abs/' + id, 'arXiv', title));
     if (f.code) links.push(link(f.code.trim(), 'Code', title));
     if (f.slides) links.push(link(f.slides.trim(), 'Slides', title));
     if (f.blog) links.push(link(f.blog.trim(), 'Blog', title));
@@ -432,7 +443,9 @@
     e.pubYear = yearOf(e);
     e.pubCats = categoriesOf(e);
     e.catSlugs = e.pubCats.map(slug);
+    var id = arxivId(f);
     e.haystack = fold([
+      id ? 'arXiv:' + id : '',
       clean(f.title), splitAuthors(f.author).join(' '), venueText(e),
       clean(f.booktitle || ''), clean(f.journal || ''), clean(f.howpublished || ''),
       clean(f.note || ''), clean(f.award || ''), e.pubCats.join(' '), e.pubYear, e.key
@@ -659,10 +672,22 @@
     update();
 
     /* Honor a #key link that arrived before the list existed. */
-    if (location.hash) {
+    function markPaper() {
+      var previous = results.querySelector('li[aria-current="location"]');
+      if (previous) previous.removeAttribute('aria-current');
       var target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
+      if (target && results.contains(target)) {
+        // Async rendering can leave :target unset even after scrolling.
+        if (target.matches('li')) target.setAttribute('aria-current', 'location');
+        target.scrollIntoView();
+      }
     }
+    if (location.hash) {
+      // Wait for the selected study's layout before measuring a deep link.
+      if (document.readyState === 'complete') markPaper();
+      else window.addEventListener('load', markPaper, { once: true });
+    }
+    window.addEventListener('hashchange', markPaper);
   }
 
   function render(entries, container) {
@@ -695,6 +720,15 @@
     .then(function (text) {
       var entries = parseBib(text);
       if (!entries.length) throw new Error('no entries found');
+      // The research directory shares the archive's parser and category slugs.
+      if (index) {
+        var papers = entries.map(function (e) {
+          return { key: e.key, title: clean(e.fields.title), venue: venueText(e),
+            year: yearOf(e), authors: splitAuthors(e.fields.author), categories: categoriesOf(e).map(slug) };
+        });
+        index.dispatchEvent(new CustomEvent('papers-ready', { detail: papers }));
+        return;
+      }
       setup(entries);
     })
     .catch(function (err) {

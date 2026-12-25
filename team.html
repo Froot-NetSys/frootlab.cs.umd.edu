@@ -3,26 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('froot-theme');
-        if (t === 'light' || t === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = t;
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="color-scheme" content="light">
   <title>Team | FROOT Lab</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo/frootlab-mark.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon-180x180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261120">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
+  <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
+  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224d4">
   <script type="speculationrules">
     {
       "prefetch": [{
@@ -34,54 +20,21 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg class="brand-logo" viewBox="40 34 297 96" role="img" aria-label="FROOT Lab" xmlns="http://www.w3.org/2000/svg">
-        <text x="44" y="91" textLength="240" lengthAdjust="spacing" font-family="'IBM Plex Sans', Inter, Manrope, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" font-weight="500"><tspan fill="var(--sl-text)">FROOT </tspan><tspan fill="var(--sl-primary)">Lab</tspan></text>
-        <rect x="44" y="107" width="40" height="8" fill="var(--sl-accent)"/>
-        <rect x="84" y="107" width="40" height="8" fill="var(--sl-text)"/>
-        <rect x="124" y="107" width="40" height="8" fill="var(--sl-accent)"/>
-        <rect x="164" y="107" width="40" height="8" fill="var(--sl-text)"/>
-        <rect x="204" y="107" width="40" height="8" fill="var(--sl-accent)"/>
-        <rect x="244" y="107" width="40" height="8" fill="var(--sl-text)"/>
-        <g fill="var(--sl-primary)">
-          <circle cx="311" cy="118" r="7.5"/>
-          <circle cx="325" cy="118" r="7.5"/>
-        </g>
-        <g fill="var(--sl-accent)">
-          <circle cx="318" cy="106" r="7.5"/>
-          <path d="M318 98 C322 90 330 90 330 90 C330 97 323 100 318 98 Z"/>
-        </g>
-      </svg>
-    </a>
-
-    <div class="header-controls">
-      <button class="theme-toggle" type="button">
-        <span class="if-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span class="visually-hidden">Switch to dark theme</span></span>
-        <span class="if-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span class="visually-hidden">Switch to light theme</span></span>
-      </button>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        Menu
-      </button>
-
-      <nav id="primary-nav" class="site-nav" aria-label="Primary Menu">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="team.html" aria-current="page">Team</a></li>
-      </ul>
-      <a class="button primary" href="index.html#join">Join the Lab</a>
-      </nav>
-    </div>
-  </div>
+<header class="masthead">
+  <a class="wordmark" href="index.html" aria-label="Froot Lab home"><img src="assets/img/logo/froot-lab.png" alt="Froot Lab" width="1254" height="1254"></a>
+  <a href="https://www.cs.umd.edu/" class="school">@&nbsp;Department of Computer Science<br>University of Maryland</a>
+  <nav aria-label="Lab">
+    <a href="news.html">News</a>
+    <a href="projects.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="team.html" aria-current="page">People</a>
+    <a href="join.html">Join us</a>
+  </nav>
+  <a href="https://github.com/Froot-NetSys" class="github">GitHub</a>
 </header>
 
 <main class="section" id="main">
-  <div class="wrap content-shell">
+  <div class="wrap">
     <article class="page-content">
       <h1 class="section-title">Team</h1>
 
@@ -100,7 +53,7 @@
         </div>
       </div>
 
-      <h2>PhD Froots</h2>
+      <h2>PhD Students</h2>
       <div class="team-grid">
         <article class="team-card" id="peiqing-chen">
           <img class="avatar" src="assets/img/team/peiqing-chen.jpg" alt="Peiqing Chen" loading="lazy">
@@ -125,7 +78,7 @@
           <h3>Zeying Zhu</h3>
           <span class="role">(2021&ndash;), UMD</span>
           <p class="team-links">
-            <a href="https://scholar.google.com/citations?hl=en&amp;user=PjBKdNQAAAAJ" target="_blank" rel="noopener">Scholar</a>
+            <a href="https://scholar.google.com/citations?user=WgHdUNsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
             <a href="https://zzylol.github.io/" target="_blank" rel="noopener">Website</a>
           </p>
         </article>
@@ -147,9 +100,12 @@
           </p>
         </article>
         <article class="team-card" id="wei-wang">
-          <span class="avatar-placeholder" aria-hidden="true">WW</span>
+          <img class="avatar" src="assets/img/team/wei-wang.jpg" alt="Wei Wang" loading="lazy">
           <h3>Wei Wang</h3>
           <span class="role">(2024&ndash;), UMD</span>
+          <p class="team-links">
+            <a href="https://wweione.github.io/" target="_blank" rel="noopener">Website</a>
+          </p>
         </article>
         <article class="team-card" id="yancheng-yuan">
           <span class="avatar-placeholder" aria-hidden="true">YY</span>
@@ -157,7 +113,7 @@
           <span class="role">(2024&ndash;), UMD</span>
         </article>
         <article class="team-card" id="yibo-zhao">
-          <span class="avatar-placeholder" aria-hidden="true">YZ</span>
+          <img class="avatar" src="assets/img/team/yibo-zhao.jpg" alt="Yibo Zhao" loading="lazy">
           <h3>Yibo Zhao</h3>
           <span class="role">(2024&ndash;), UMD</span>
           <p class="team-links">
@@ -192,9 +148,9 @@
         </article>
       </div>
 
-      <h2>Undergraduate Froots</h2>
+      <h2>Undergraduate Students</h2>
       <div class="team-grid">
-        <!-- Same card pattern as the PhD Froots above; swap the placeholder for an <img class="avatar"> when a photo is available. -->
+        <!-- Same card pattern as the PhD Students above; swap the placeholder for an <img class="avatar"> when a photo is available. -->
         <article class="team-card" id="sree-gnanesh-dommeti">
           <span class="avatar-placeholder" aria-hidden="true">SD</span>
           <h3>Sree Gnanesh Dommeti</h3>
@@ -207,54 +163,18 @@
         </article>
       </div>
 
-      <h2>Alumni</h2>
-      <div class="team-grid">
-        <article class="team-card" id="eric-wang">
-          <span class="avatar-placeholder" aria-hidden="true">EW</span>
-          <h3>Eric Wang</h3>
-          <span class="role">UMD undergrad, Spring 2025 &ndash; 2026</span>
-        </article>
-        <article class="team-card" id="claudio-esteban-quesada">
-          <span class="avatar-placeholder" aria-hidden="true">CQ</span>
-          <h3>Claudio Esteban Quesada</h3>
-          <span class="role">Research intern from Universidad Pontificia Comillas, Fall 2025 &ndash; Spring 2026</span>
-        </article>
-        <article class="team-card" id="santiago-janeiro-catoira">
-          <span class="avatar-placeholder" aria-hidden="true">SJ</span>
-          <h3>Santiago Janeiro Catoira</h3>
-          <span class="role">Research intern from Universidad Pontificia Comillas, Fall 2025 &ndash; Spring 2026</span>
-        </article>
-        <article class="team-card" id="kenny-wu">
-          <span class="avatar-placeholder" aria-hidden="true">KW</span>
-          <h3>Kenny Wu</h3>
-          <span class="role">UMD, Spring 2024 &ndash; Spring 2025</span>
-        </article>
-        <article class="team-card" id="patrick-gough">
-          <span class="avatar-placeholder" aria-hidden="true">PG</span>
-          <h3>Patrick Gough</h3>
-          <span class="role">UMD, Spring 2024 &ndash; Spring 2025 &middot; Cybersecurity, Capital One</span>
-        </article>
-        <article class="team-card" id="sam-qiu">
-          <span class="avatar-placeholder" aria-hidden="true">SQ</span>
-          <h3>Sam Qiu</h3>
-          <span class="role">BU, Summer 2022 &ndash; Spring 2024 &middot; MS student at Penn</span>
-        </article>
-        <article class="team-card" id="haoming-yi">
-          <span class="avatar-placeholder" aria-hidden="true">HY</span>
-          <h3>Haoming Yi</h3>
-          <span class="role">BU undergrad, Spring 2022 &ndash; Spring 2023 &middot; MS student at Waterloo CS</span>
-        </article>
-        <article class="team-card" id="yaroslav-diachenko">
-          <span class="avatar-placeholder" aria-hidden="true">YD</span>
-          <h3>Yaroslav Diachenko</h3>
-          <span class="role">BU undergrad, Summer 2022 &middot; Purdue CS</span>
-        </article>
-        <article class="team-card" id="julia-hua">
-          <span class="avatar-placeholder" aria-hidden="true">JH</span>
-          <h3>Julia Hua</h3>
-          <span class="role">BU undergrad, Summer/Fall 2022</span>
-        </article>
-      </div>
+      <h2 id="alumni">Alumni</h2>
+      <ul class="people-list" role="list">
+        <li id="eric-wang">Eric Wang <span class="role">(UMD undergrad, Spring 2025 &ndash; 2026)</span></li>
+        <li id="claudio-esteban-quesada">Claudio Esteban Quesada <span class="role">(Research intern from Universidad Pontificia Comillas, Fall 2025 &ndash; Spring 2026)</span></li>
+        <li id="santiago-janeiro-catoira">Santiago Janeiro Catoira <span class="role">(Research intern from Universidad Pontificia Comillas, Fall 2025 &ndash; Spring 2026)</span></li>
+        <li id="kenny-wu">Kenny Wu <span class="role">(UMD, Spring 2024 &ndash; Spring 2025)</span></li>
+        <li id="patrick-gough">Patrick Gough <span class="role">(UMD, Spring 2024 &ndash; Spring 2025 &middot; Cybersecurity, Capital One)</span></li>
+        <li id="sam-qiu">Sam Qiu <span class="role">(BU, Summer 2022 &ndash; Spring 2024 &middot; MS student at Penn)</span></li>
+        <li id="haoming-yi">Haoming Yi <span class="role">(BU undergrad, Spring 2022 &ndash; Spring 2023 &middot; MS student at Waterloo CS)</span></li>
+        <li id="yaroslav-diachenko">Yaroslav Diachenko <span class="role">(BU undergrad, Summer 2022 &middot; Purdue CS)</span></li>
+        <li id="julia-hua">Julia Hua <span class="role">(BU undergrad, Summer/Fall 2022)</span></li>
+      </ul>
 
       <h2>Frequent Collaborators</h2>
       <ul class="people-list" role="list">
@@ -295,6 +215,5 @@
     <p class="footer-university"><a href="https://www.cs.umd.edu/" target="_blank" rel="noopener">University of Maryland,<br>Department of Computer Science</a></p>
   </div>
 </footer>
-<script src="assets/js/theme.js?v=20261120"></script>
 </body>
 </html>

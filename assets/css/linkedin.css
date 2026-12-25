@@ -1,0 +1,54 @@
+.linkedin { margin-top: 1.5rem; min-width: 0; }
+.linkedin-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  gap: 1rem;
+  margin: 0;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #b7b3aa transparent;
+}
+.linkedin-grid.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.linkedin-slot {
+  position: relative;
+  flex: 0 0 clamp(min(90%, 320px), 42%, 400px);
+  height: 398px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+/* Give LinkedIn a full-width layout, then scale the whole embed, including type. */
+.linkedin-slot iframe {
+  display: block;
+  border: 0;
+  width: 125%;
+  max-width: none;
+  height: 125%;
+  transform: scale(.8);
+  transform-origin: top left;
+}
+/* Fade the preview edge when the post is taller than its viewport. */
+.linkedin-slot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2rem;
+  pointer-events: none;
+  background: linear-gradient(transparent, #fcfbf8);
+}
+@media (hover: hover) {
+  .linkedin-slot:is(:hover, :focus-within)::after { display: none; }
+}
+/* A pointer gesture can start anywhere on an embedded post. */
+.post-link { position: absolute; inset: 0; cursor: grab; }
+.post-link:active { cursor: grabbing; }
+.post-link:focus-visible { outline-offset: -3px; }
+@media (pointer: coarse) {
+  .linkedin-grid { scrollbar-width: none; }
+  .linkedin-grid::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 540px) {
+  .linkedin-grid { gap: .75rem; }
+  .linkedin-slot { flex-basis: 89%; height: 386px; }
+}

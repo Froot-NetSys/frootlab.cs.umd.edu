@@ -1,255 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('froot-theme');
-        if (t === 'light' || t === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = t;
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <title>FROOT Lab | University of Maryland</title>
-  <meta name="description" content="Prof. Alan Liu leads the FROOT Lab in the Department of Computer Science at the University of Maryland, College Park, researching AI systems and infrastructure.">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo/frootlab-mark.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon-180x180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261120">
-  <script type="speculationrules">
-    {
-      "prefetch": [{
-        "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/assets/*" } }] },
-        "eagerness": "moderate"
-      }]
-    }
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="FROOT Lab at the University of Maryland studies cloud infrastructure, networking and AI systems under Prof. Alan Zaoxing Liu.">
+  <title>FROOT Lab — University of Maryland, College Park</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo/leaf-o.svg">
+  <link rel="apple-touch-icon" href="assets/img/logo/froot-lab.png">
+  <link rel="stylesheet" href="assets/css/brand.css?v=20261224d3">
+  <link rel="stylesheet" href="assets/css/home.css?v=d3">
+  <link rel="stylesheet" href="assets/css/linkedin.css?v=posts5">
+  <script src="assets/js/linkedin.js?v=posts5" defer></script>
+  <script src="assets/js/photos.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg class="brand-logo" viewBox="40 34 297 96" role="img" aria-label="FROOT Lab" xmlns="http://www.w3.org/2000/svg">
-        <text x="44" y="91" textLength="240" lengthAdjust="spacing" font-family="'IBM Plex Sans', Inter, Manrope, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" font-weight="500"><tspan fill="var(--sl-text)">FROOT </tspan><tspan fill="var(--sl-primary)">Lab</tspan></text>
-        <rect x="44" y="107" width="40" height="8" fill="var(--sl-accent)"/>
-        <rect x="84" y="107" width="40" height="8" fill="var(--sl-text)"/>
-        <rect x="124" y="107" width="40" height="8" fill="var(--sl-accent)"/>
-        <rect x="164" y="107" width="40" height="8" fill="var(--sl-text)"/>
-        <rect x="204" y="107" width="40" height="8" fill="var(--sl-accent)"/>
-        <rect x="244" y="107" width="40" height="8" fill="var(--sl-text)"/>
-        <g fill="var(--sl-primary)">
-          <circle cx="311" cy="118" r="7.5"/>
-          <circle cx="325" cy="118" r="7.5"/>
-        </g>
-        <g fill="var(--sl-accent)">
-          <circle cx="318" cy="106" r="7.5"/>
-          <path d="M318 98 C322 90 330 90 330 90 C330 97 323 100 318 98 Z"/>
-        </g>
-      </svg>
-    </a>
-
-    <div class="header-controls">
-      <button class="theme-toggle" type="button">
-        <span class="if-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span class="visually-hidden">Switch to dark theme</span></span>
-        <span class="if-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span class="visually-hidden">Switch to light theme</span></span>
-      </button>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        Menu
-      </button>
-
-      <nav id="primary-nav" class="site-nav" aria-label="Primary Menu">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="team.html">Team</a></li>
-      </ul>
-      <a class="button primary" href="#join">Join the Lab</a>
-      </nav>
-    </div>
-  </div>
-</header>
-
-<main class="site-main" id="main">
-  <section class="section hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">FROOT Lab</span>
-        <h1>Scalable Systems, Verifiable Intelligence</h1>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <h1><a class="wordmark" href="index.html" aria-label="Froot Lab home"><img src="assets/img/logo/froot-lab.png" alt="Froot Lab" width="1254" height="1254"></a></h1>
+    <p><a href="https://www.cs.umd.edu/">@&nbsp;Department of Computer Science<br>University of Maryland</a></p>
+    <nav aria-label="Lab">
+      <a href="news.html">News</a>
+      <a href="projects.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="team.html">People</a>
+      <a href="join.html">Join us</a>
+    </nav>
+    <a class="github" href="https://github.com/Froot-NetSys">GitHub</a>
+  </header>
+  <main id="main">
+    <div class="story">
+      <div class="intro">
         <p>We design and evaluate next-generation cloud and AI infrastructure to make computing robust for society.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="projects.html">View Projects</a>
-          <a class="button secondary" href="#join">Join the Lab</a>
-        </div>
+        <div>Led by <a href="https://zaoxing.github.io/">Prof. Alan Zaoxing Liu</a></div>
       </div>
-      <aside class="hero-panel" aria-labelledby="highlights-title">
-        <h2 id="highlights-title">Lab Highlights</h2>
-        <ul class="metrics" role="list">
-          <li>
-            <span class="metric-number">6</span>
-            <span>Active systems research thrusts</span>
-          </li>
-          <li>
-            <span class="metric-number">20+</span>
-            <span>Student and alumni contributors</span>
-          </li>
-          <li>
-            <span class="metric-number">50+</span>
-            <span>Publications and open-source artifacts</span>
-          </li>
-        </ul>
-      </aside>
+      <figure class="group">
+        <button class="photo" aria-label="Enlarge photo of Froot Lab dinner" aria-haspopup="dialog">
+          <img src="assets/img/lab-dinner.webp" width="2250" height="3000" fetchpriority="high" alt="Froot Lab members gathered around a long table at dinner">
+        </button>
+        <figcaption>Froot Lab dinner</figcaption>
+      </figure>
+      <figure class="building">
+        <button class="photo" aria-label="Enlarge photo of Brendan Iribe Center" aria-haspopup="dialog">
+          <img src="assets/img/iribe.jpg" width="3000" height="1858" alt="The angular glass and brick façade of the Iribe Center at Maryland">
+        </button>
+        <figcaption>Brendan Iribe Center</figcaption>
+      </figure>
     </div>
-  </section>
-
-  <section id="about" class="section">
-    <div class="wrap">
-      <h2 class="section-title">About the Lab</h2>
-      <p class="section-intro">We build the systems that let AI run <strong>Faster</strong>, stay <strong>Future-pROOf</strong>, and remain <strong>Trustworthy</strong>. From observability that sees everything to infrastructure that survives anything, the FROOT Lab turns hard problems in systems, networking, and security into infrastructure the next generation of AI can rely on.</p>
-      <div class="card-grid">
-        <article class="card">
-          <h3><a class="card-link" href="projects.html#froot">FROOT</a></h3>
-          <p>Future-Proof, Trustworthy Telemetry for high-performance, high-availability networks.</p>
-        </article>
-        <article class="card">
-          <h3><a class="card-link" href="projects.html#onset">ONSET</a></h3>
-          <p>Optics-enabled network defenses against extreme terabit-scale DDoS attacks.</p>
-        </article>
-        <article class="card">
-          <h3><a class="card-link" href="projects.html#ai-for-cloud-ops">AI for Cloud Ops</a></h3>
-          <p>Scalable, automated diagnosis of performance, resilience, and security problems in modern CI/CD.</p>
-        </article>
+    <section id="updates">
+      <div class="heading">
+        <h2>Lab news</h2><a href="news.html">News archive</a>
       </div>
-      <p class="section-intro">See all six research thrusts on the <a href="projects.html">Projects</a> page.</p>
-    </div>
-  </section>
-
-  <section id="news" class="section">
-    <div class="wrap">
-      <h2 class="section-title">Lab News</h2>
-      <p class="section-intro">Awards, talks, and releases. See the full history on the <a href="news.html">News</a> page.</p>
-      <div class="card-grid">
-        <!-- Keep this to the 3 most recent items; the full history lives on news.html -->
-        <article class="card">
-          <span class="news-date">July 2026</span>
-          <h3><a class="card-link" href="news.html">R2CC accepted to NSDI '27</a></h3>
-          <p>Congrats to Wei, Nengneng, Sixian, and the team!</p>
-        </article>
-        <article class="card">
-          <span class="news-date">July 2026</span>
-          <h3><a class="card-link" href="news.html">NSF PCL award received</a></h3>
-          <p>New funding to work on AI acceleration for autonomous biomanufacturing. Thanks, NSF!</p>
-        </article>
-        <article class="card">
-          <span class="news-date">May 2026</span>
-          <h3><a class="card-link" href="news.html">Prof. Liu receives the NSF CAREER Award</a></h3>
-          <p>Honored to receive this recognition for early-career research. Thanks, NSF!</p>
-        </article>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="projects" class="section">
-    <div class="wrap">
-      <h2 class="section-title">Recent Projects</h2>
-      <p class="section-intro">Recent systems efforts from the lab. See the full list on the <a href="projects.html">Projects</a> page, or browse our code on <a href="https://github.com/Froot-NetSys" target="_blank" rel="noopener">GitHub</a>.</p>
-      <div class="featured-project">
-        <div class="featured-body">
-          <h3>DMXLab</h3>
-          <p>A framework to build the observability infrastructure and scientific methods needed to understand, debug, and control deep models during real inference.</p>
-        </div>
-        <a class="button primary" href="https://projectdmx.github.io/" target="_blank" rel="noopener">View Project<span class="visually-hidden"> DMXLab</span></a>
-      </div>
-      <div class="featured-project">
-        <div class="featured-body">
-          <h3>ProjectASAP</h3>
-          <p>A visionary effort on how we can build better, faster, and cheaper data pipelines to support the next generation of agentic workloads.</p>
-        </div>
-        <a class="button primary" href="https://projectasap.github.io/" target="_blank" rel="noopener">View Project<span class="visually-hidden"> ProjectASAP</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="publications" class="section">
-    <div class="wrap">
-      <h2 class="section-title">Publications</h2>
-      <p class="section-intro">Recent papers from the lab. See the full list on the <a href="publications.html">Publications</a> page.</p>
-      <div class="two-col">
-        <article class="card">
-          <h3><a class="card-link" href="publications.html#r2cc">R2CC: Reliable and Resilient Collective Communication for Distributed Learning</a></h3>
-          <p>Wei Wang, Nengneng Yu, Sixian Xiong, Zaoxing Liu &mdash; USENIX NSDI '27</p>
-        </article>
-        <article class="card">
-          <h3><a class="card-link" href="publications.html#zk-analytics">Zero-Knowledge Cloud Analytics (zk-Analytics)</a></h3>
-          <p>Zeying Zhu, Clarence Lam, Alexander Frolov, Ian Miers, Zaoxing Liu &mdash; ACM SIGCOMM '26</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="join" class="section">
-    <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2>Join the Lab</h2>
-          <p>Come build next-generation cloud and AI systems with us at the University of Maryland. Self-motivated interns and PhD applicants are especially encouraged to reach out.</p>
-          <p class="cta-links">
-            <a href="assets/files/UMD-PhD-Recruit.pdf" target="_blank" rel="noopener">PhD Recruitment Brief (PDF)</a>
-            <a href="assets/files/Why-UMD.pdf" target="_blank" rel="noopener">Why UMD? (PDF)</a>
-          </p>
-        </div>
-        <a class="button secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSe5gPfwPG82GaYa3pOHnHAAjatavdDkvLAQxPf22k6zKhtgsA/viewform" target="_blank" rel="noopener">
-          Fill Out Interest Form
-        </a>
-      </div>
-    </div>
-  </section>
-  <section id="sponsors" class="section section--sponsors">
-    <div class="wrap">
-      <h2 class="section-title">Sponsors</h2>
-      <ul class="sponsor-list" role="list">
-        <li class="sponsor-round"><a href="https://www.nsf.gov/" target="_blank" rel="noopener"><img src="assets/img/sponsors/nsf.png" alt="National Science Foundation" width="131" height="132" loading="lazy"></a></li>
-        <li class="sponsor-sq"><a href="https://www.microsoft.com/en-us/research/" target="_blank" rel="noopener"><img src="assets/img/sponsors/microsoft.svg" alt="Microsoft" width="504" height="504" loading="lazy"></a></li>
-        <li><a href="https://arl.devcom.army.mil/" target="_blank" rel="noopener"><img src="assets/img/sponsors/army-research-lab.png" alt="Army Research Laboratory" width="778" height="287" loading="lazy"></a></li>
-        <li class="sponsor-dark"><a href="https://www.laude.org/moonshots" target="_blank" rel="noopener"><img src="assets/img/sponsors/laude-moonshots.jpg" alt="Laude Moonshots" width="202" height="92" loading="lazy"></a></li>
-        <li><a href="https://www.janestreet.com/" target="_blank" rel="noopener"><img src="assets/img/sponsors/jane-street.svg" alt="Jane Street" width="104" height="41" loading="lazy"></a></li>
-        <li class="sponsor-tag">Previous</li>
-        <li class="sponsor-muted sponsor-tall"><a href="https://research.redhat.com/" target="_blank" rel="noopener"><img src="assets/img/sponsors/redhat.png" alt="Red Hat" width="142" height="108" loading="lazy"></a></li>
-        <li class="sponsor-muted"><a href="https://massopen.cloud/" target="_blank" rel="noopener"><img src="assets/img/sponsors/mass-open-cloud.png" alt="Mass Open Cloud" width="661" height="244" loading="lazy"></a></li>
+      <ul class="lab-news">
+        <li>
+          <time datetime="2026-12">December 2026</time>
+          <p><a href="publications.html#optcc">OptCC</a> to appear in ICLR ’27. Congrats to <a href="team.html#peiqing-chen">Peiqing</a> and the team!</p>
+        </li>
+        <li>
+          <time datetime="2026-07">July 2026</time>
+          <p><a href="publications.html#r2cc">R2CC</a> accepted to NSDI ’27. Congrats to <a href="team.html#wei-wang">Wei</a>, <a href="team.html#nengneng-yu">Nengneng</a>, <a href="team.html#sixian-xiong">Sixian</a>, and the team!</p>
+        </li>
+        <li>
+          <time datetime="2026-07">July 2026</time>
+          <p><a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2607564">NSF PCL award</a> received. New funding to work on AI acceleration for <a href="https://today.umd.edu/nsf-awards-umd-17-3m-to-establish-autonomous-biomanufacturing-lab">autonomous biomanufacturing</a>. Thanks, NSF!</p>
+        </li>
+        <li>
+          <time datetime="2026-05">May 2026</time>
+          <p>Prof. Liu receives the <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2544434">NSF CAREER Award</a>. Honored to receive this recognition for early-career research. Thanks, NSF!</p>
+        </li>
       </ul>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <p>&copy; 2026 FROOT Lab.</p>
-    <p class="footer-links">
-      <a href="https://twitter.com/Alan_Lau" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
-      </a>
-      <a href="https://github.com/Froot-NetSys" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </a>
-      <a href="https://scholar.google.com/citations?user=qvK1_5wAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
-        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-      </a>
-    </p>
-    <p class="footer-university"><a href="https://www.cs.umd.edu/" target="_blank" rel="noopener">University of Maryland,<br>Department of Computer Science</a></p>
-  </div>
-</footer>
-<script src="assets/js/theme.js?v=20261120"></script>
+      <aside class="linkedin" id="linkedin" aria-label="Selected posts from Prof. Liu">
+        <div class="linkedin-grid" tabindex="0" aria-label="LinkedIn posts" role="group" data-feed="assets/data/linkedin.json">
+          <div class="linkedin-slot">
+            <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7498150496646352896"
+                    allowfullscreen title="LinkedIn post: Postdoctoral positions at UMD"></iframe>
+          </div>
+          <div class="linkedin-slot">
+            <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7496234053923233792?collapsed=1"
+                    allowfullscreen title="LinkedIn post: Introducing Deep Model Inspection"></iframe>
+          </div>
+          <div class="linkedin-slot">
+            <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7466154198812762112?collapsed=1"
+                    allowfullscreen title="LinkedIn post: NSF CAREER Award"></iframe>
+          </div>
+          <div class="linkedin-slot">
+            <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7447449027689906176?collapsed=1"
+                    allowfullscreen title="LinkedIn post: SIGCOMM Workshop on Networks for AI Computing 2026"></iframe>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <section id="research">
+      <div class="heading">
+        <h2>Research</h2><a href="projects.html">All research</a>
+      </div>
+      <details name="areas">
+        <summary>Networks and measurement</summary>
+        <div class="reading">
+          <p>Traffic crosses many devices before it reaches its destination. We study how to collect useful measurements on each device when memory and processing time are limited.</p>
+          <a href="projects.html?area=networks">Recent papers</a>
+        </div>
+      </details>
+      <details name="areas">
+        <summary>Systems for AI</summary>
+        <div class="reading">
+          <p>We study the infrastructure that trains and serves models. Our work spans communication across GPU clusters, inference failures, and tools for inspecting model behavior.</p>
+          <a href="projects.html?area=systems">Recent papers</a>
+        </div>
+      </details>
+      <details name="areas">
+        <summary>Security and privacy</summary>
+        <div class="reading">
+          <p>We investigate how to keep networks available during attacks and how to verify cloud computations without exposing private data.</p>
+          <a href="projects.html?area=security">Recent papers</a>
+        </div>
+      </details>
+      <details name="areas">
+        <summary>AI for cloud operations</summary>
+        <div class="reading">
+          <p>We build and evaluate tools that help operators diagnose software failures and manage networks as workloads change.</p>
+          <a href="projects.html?area=operations">Recent papers</a>
+        </div>
+      </details>
+    </section>
+    <footer>
+      <a href="https://github.com/Froot-NetSys">FROOT Lab on GitHub</a>
+      <p><a href="https://commons.wikimedia.org/wiki/File:Iribe_Center_UMD_College_Park_MD.jpg">Iribe Center photograph by Blacktupelo</a>, cropped under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </footer>
+  </main>
+  <dialog class="enlargement" aria-label="Full photograph">
+    <img alt="">
+    <button type="button" aria-label="Close photograph" autofocus>×</button>
+  </dialog>
 </body>
 </html>
